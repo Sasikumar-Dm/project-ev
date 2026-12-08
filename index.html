@@ -1,0 +1,1399 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoltRide EV Showroom | Interactive E-Bike Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #060911;
+      --bg-card: #0e1424;
+      --bg-card-hover: #141d33;
+      --border: rgba(255, 255, 255, 0.09);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #10b981;       /* Emerald Electric */
+      --accent-glow: rgba(16, 185, 129, 0.45);
+      --cyan: #38bdf8;
+      --amber: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+    }
+
+    body {
+      overflow-x: hidden;
+      background: radial-gradient(circle at 50% 0%, #0f1c2e 0%, var(--bg-dark) 55%);
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* ================= HEADER ================= */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      background: rgba(6, 9, 17, 0.78);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .logo-bolt {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      color: #041014;
+      font-weight: 800;
+    }
+
+    nav {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: #fff;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #059669);
+      color: #03130d;
+      font-weight: 700;
+      padding: 0.65rem 1.3rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 26px rgba(16, 185, 129, 0.5);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1px solid var(--border);
+      padding: 0.65rem 1.3rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    /* ================= SCROLLYTELLING STAGE ================= */
+    #scrolly-wrapper {
+      position: relative;
+      height: 440vh; /* Drives the 4-stage scroll timeline */
+    }
+
+    .sticky-viewport {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 5.5rem 5% 2.5rem;
+    }
+
+    /* Subtle animated grid sky */
+    .sky-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse at center, black 45%, transparent 85%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Top Story Narrative Banner */
+    .story-hud {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .story-copy {
+      max-width: 580px;
+    }
+
+    .stage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.85rem;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+    }
+
+    .story-copy h1 {
+      font-size: clamp(2rem, 4vw, 3.35rem);
+      line-height: 1.08;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.03em;
+    }
+
+    .story-copy p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1.55;
+    }
+
+    /* Live Telemetry Dashboard Card */
+    .telemetry-card {
+      background: rgba(14, 20, 36, 0.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.2rem 1.5rem;
+      min-width: 290px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .telemetry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 0.65rem;
+    }
+
+    .status-badge {
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    .battery-bar-outer {
+      width: 100%;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      padding: 2px;
+      margin-bottom: 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .battery-bar-fill {
+      height: 100%;
+      width: 22%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b, #10b981);
+      transition: width 0.1s linear, background 0.3s ease;
+    }
+
+    .telemetry-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      border-top: 1px solid var(--border);
+      padding-top: 0.75rem;
+    }
+
+    .metric-box span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .metric-box strong {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      color: #fff;
+    }
+
+    /* ================= INTERACTIVE SVG SCENE ================= */
+    .animation-canvas {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      min-height: 310px;
+    }
+
+    #ev-scene {
+      width: 100%;
+      max-width: 1280px;
+      height: 360px;
+      overflow: visible;
+    }
+
+    /* Road speed lines animation */
+    @keyframes dashMove {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 160; }
+    }
+
+    .road-dashes-moving {
+      animation: dashMove 0.45s linear infinite;
+    }
+
+    /* Energy pulse along cable */
+    @keyframes cableFlow {
+      from { stroke-dashoffset: 48; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    .cable-energy-flow {
+      stroke-dasharray: 12 12;
+      animation: cableFlow 0.55s linear infinite;
+    }
+
+    /* Scroll Progress Indicator Bar at Bottom of Sticky Viewport */
+    .scroll-timeline {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .step-markers {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .step-item {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: color 0.25s;
+    }
+
+    .step-item.active {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid currentColor;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+    }
+
+    .scroll-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* ================= SHOWROOM SECTIONS ================= */
+    section.content-section {
+      padding: 6rem 5%;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    /* Models Grid */
+    .models-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .model-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s, border-color 0.25s, background 0.25s;
+    }
+
+    .model-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(16, 185, 129, 0.45);
+      background: var(--bg-card-hover);
+    }
+
+    .model-badge {
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+      margin-bottom: 1rem;
+    }
+
+    .model-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .model-tagline {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .model-visual {
+      height: 130px;
+      background: radial-gradient(circle at center, rgba(16, 185, 129, 0.12), transparent 70%);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.35rem;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .spec-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+      padding: 1rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.35rem;
+      text-align: center;
+    }
+
+    .spec-list div span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .spec-list div strong {
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .price-tag span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .price-tag strong {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.35rem;
+      color: var(--accent);
+    }
+
+    /* Interactive Savings Calculator & Charging Hub */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    .panel-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 2.2rem;
+    }
+
+    .panel-box h3 {
+      font-size: 1.55rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .panel-box p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.55;
+    }
+
+    .slider-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .savings-result {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 16px;
+      padding: 1.35rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .savings-result div span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .savings-result div strong {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.65rem;
+      color: var(--accent);
+    }
+
+    .feature-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .feature-bullets li {
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 1rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .bullet-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Test Ride & Showroom Locator */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 860px) {
+      .booking-grid {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        display: none;
+      }
+    }
+
+    form.ride-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    form.ride-form .full-span {
+      grid-column: 1 / -1;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-field label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .form-field input,
+    .form-field select {
+      background: #070b14;
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 0.75rem 0.95rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .form-confirmation {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid var(--accent);
+      color: #d1fae5;
+      font-size: 0.92rem;
+    }
+
+    .showroom-info-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .info-row {
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-row h4 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .info-row p {
+      margin: 0;
+      color: #e2e8f0;
+      font-size: 0.96rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 5%;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= NAVIGATION ================= -->
+  <header>
+    <a href="#" class="logo">
+      <span class="logo-bolt">⚡</span>
+      <span>VoltRide <span style="color: var(--accent);">EV</span></span>
+    </a>
+    <nav>
+      <a href="#scrolly-wrapper">Live Experience</a>
+      <a href="#models">E-Bike Fleet</a>
+      <a href="#charging-savings">Charging & Savings</a>
+      <a href="#test-ride">Showroom & Visit</a>
+    </nav>
+    <a href="#test-ride" class="btn-primary">Book Test Ride</a>
+  </header>
+
+  <!-- ================= INTERACTIVE SCROLLYTELLING HERO ================= -->
+  <div id="scrolly-wrapper">
+    <div class="sticky-viewport">
+      <div class="sky-grid"></div>
+
+      <!-- Top Story Headline + Live Telemetry HUD -->
+      <div class="story-hud">
+        <div class="story-copy">
+          <div class="stage-pill">
+            <span class="pulse-dot"></span>
+            <span id="stage-label">Stage 01 • Showroom Arrival</span>
+          </div>
+          <h1 id="stage-title">Meet the VoltRide Apex S1</h1>
+          <p id="stage-desc">
+            Scroll down to watch the Apex S1 dock into our HyperCharge station, power up to 100%, unplug automatically, and launch across the open road.
+          </p>
+        </div>
+
+        <!-- Live Battery & Distance Telemetry -->
+        <div class="telemetry-card">
+          <div class="telemetry-header">
+            <span>Live Bike Telemetry</span>
+            <span class="status-badge" id="telemetry-status">STANDBY • 22%</span>
+          </div>
+          <div class="battery-bar-outer">
+            <div class="battery-bar-fill" id="battery-fill"></div>
+          </div>
+          <div class="telemetry-metrics">
+            <div class="metric-box">
+              <span>Battery</span>
+              <strong id="metric-battery">22%</strong>
+            </div>
+            <div class="metric-box">
+              <span>Speed</span>
+              <strong id="metric-speed">0 km/h</strong>
+            </div>
+            <div class="metric-box">
+              <span>Distance</span>
+              <strong id="metric-distance">0.0 km</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animated Vector Stage: Charger + Cable + E-Bike + Highway -->
+      <div class="animation-canvas">
+        <svg id="ev-scene" viewBox="0 0 1200 340" preserveAspectRatio="xMidYMax meet">
+          <defs>
+            <!-- Glow Filter -->
+            <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+
+            <linearGradient id="bikeBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#10b981" />
+            </linearGradient>
+
+            <linearGradient id="chargerGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#1e293b" />
+              <stop offset="100%" stop-color="#0f172a" />
+            </linearGradient>
+          </defs>
+
+          <!-- Distant City Skyline Silhouette -->
+          <g id="city-skyline" opacity="0.28" fill="#1e293b">
+            <rect x="40" y="130" width="55" height="150" rx="4" />
+            <rect x="110" y="95" width="70" height="185" rx="4" />
+            <rect x="200" y="150" width="50" height="130" rx="4" />
+            <rect x="380" y="110" width="65" height="170" rx="4" />
+            <rect x="465" y="145" width="48" height="135" rx="4" />
+            <rect x="650" y="90" width="80" height="190" rx="4" />
+            <rect x="750" y="135" width="60" height="145" rx="4" />
+            <rect x="920" y="105" width="75" height="175" rx="4" />
+            <rect x="1020" y="140" width="65" height="140" rx="4" />
+          </g>
+
+          <!-- Highway & Ground -->
+          <rect x="0" y="280" width="1200" height="60" fill="#0b1120" />
+          <line x1="0" y1="280" x2="1200" y2="280" stroke="#334155" stroke-width="3" />
+          <!-- Animated Road Lane Dashes -->
+          <line id="road-dashes" x1="-160" y1="308" x2="1360" y2="308"
+                stroke="#475569" stroke-width="4" stroke-dasharray="40 40" />
+
+          <!-- Distance Milestone Markers on Road -->
+          <g id="distance-markers" opacity="0">
+            <g transform="translate(520, 232)">
+              <rect x="0" y="0" width="58" height="24" rx="5" fill="#0f172a" stroke="#10b981" stroke-width="1.5" />
+              <text x="29" y="16" fill="#10b981" font-size="11" font-weight="700" text-anchor="middle">50 KM</text>
+              <line x1="29" y1="24" x2="29" y2="48" stroke="#475569" stroke-width="2" />
+            </g>
+            <g transform="translate(830, 232)">
+              <rect x="0" y="0" width="64" height="24" rx="5" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+              <text x="32" y="16" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">120 KM</text>
+              <line x1="32" y1="24" x2="32" y2="48" stroke="#475569" stroke-width="2" />
+            </g>
+            <g transform="translate(1100, 232)">
+              <rect x="0" y="0" width="68" height="24" rx="5" fill="#0f172a" stroke="#10b981" stroke-width="1.5" />
+              <text x="34" y="16" fill="#10b981" font-size="11" font-weight="700" text-anchor="middle">180 KM</text>
+              <line x1="34" y1="24" x2="34" y2="48" stroke="#475569" stroke-width="2" />
+            </g>
+          </g>
+
+          <!-- ================= HYPERCHARGE STATION (LEFT) ================= -->
+          <g id="charging-station" transform="translate(110, 95)">
+            <!-- Base Pedestal -->
+            <rect x="10" y="172" width="84" height="13" rx="4" fill="#334155" />
+            <!-- Main Tower -->
+            <rect x="20" y="10" width="64" height="164" rx="12" fill="url(#chargerGrad)" stroke="#475569" stroke-width="2" />
+            <!-- Top LED Light Strip -->
+            <rect id="charger-led" x="30" y="20" width="44" height="7" rx="3.5" fill="#f59e0b" filter="url(#neonGlow)" />
+            <!-- Station Screen -->
+            <rect x="30" y="38" width="44" height="52" rx="6" fill="#040812" stroke="#1e293b" stroke-width="1.5" />
+            <!-- Lightning Bolt Icon on Charger Screen -->
+            <polygon points="54,47 44,64 52,64 49,80 61,61 53,61" fill="#10b981" />
+            <!-- Side Holster -->
+            <rect x="84" y="88" width="12" height="28" rx="4" fill="#334155" />
+            <text x="52" y="114" fill="#94a3b8" font-size="8" font-weight="700" text-anchor="middle">HYPER</text>
+            <text x="52" y="124" fill="#10b981" font-size="8" font-weight="700" text-anchor="middle">150kW</text>
+          </g>
+
+          <!-- ================= DYNAMIC CHARGING CABLE & PLUG ================= -->
+          <!-- Cable connects Station Holster (198, 196) to Plug Head -->
+          <path id="charging-cable" d="M 198 196 C 215 245, 225 245, 232 198"
+                fill="none" stroke="#64748b" stroke-width="5" stroke-linecap="round" />
+          <path id="charging-cable-glow" d="M 198 196 C 215 245, 225 245, 232 198"
+                fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round"
+                opacity="0" filter="url(#neonGlow)" />
+
+          <!-- Plug Connector Head -->
+          <g id="charger-plug" transform="translate(226, 190)">
+            <rect x="0" y="0" width="22" height="14" rx="4" fill="#10b981" />
+            <rect x="22" y="3" width="8" height="3" rx="1" fill="#e2e8f0" />
+            <rect x="22" y="8" width="8" height="3" rx="1" fill="#e2e8f0" />
+          </g>
+
+          <!-- ================= HERO E-BIKE GROUP ================= -->
+          <!-- Bike starts at x=265 (near charger), docks to x=248 to plug in, then rides right across the screen -->
+          <g id="ebike-group" transform="translate(275, 148)">
+            <!-- Ground Shadow -->
+            <ellipse cx="115" cy="132" rx="105" ry="7" fill="rgba(0,0,0,0.65)" />
+
+            <!-- Rear Wheel -->
+            <g id="rear-wheel" transform="translate(46, 94)">
+              <circle cx="0" cy="0" r="36" fill="none" stroke="#1e293b" stroke-width="10" />
+              <circle cx="0" cy="0" r="31" fill="none" stroke="#38bdf8" stroke-width="2" opacity="0.7" />
+              <circle cx="0" cy="0" r="9" fill="#475569" />
+              <!-- Spokes for rotation visibility -->
+              <line x1="-28" y1="0" x2="28" y2="0" stroke="#64748b" stroke-width="2" />
+              <line x1="0" y1="-28" x2="0" y2="28" stroke="#64748b" stroke-width="2" />
+            </g>
+
+            <!-- Front Wheel -->
+            <g id="front-wheel" transform="translate(188, 94)">
+              <circle cx="0" cy="0" r="36" fill="none" stroke="#1e293b" stroke-width="10" />
+              <circle cx="0" cy="0" r="31" fill="none" stroke="#10b981" stroke-width="2" opacity="0.7" />
+              <circle cx="0" cy="0" r="9" fill="#475569" />
+              <line x1="-28" y1="0" x2="28" y2="0" stroke="#64748b" stroke-width="2" />
+              <line x1="0" y1="-28" x2="0" y2="28" stroke="#64748b" stroke-width="2" />
+            </g>
+
+            <!-- Swingarm & Front Fork -->
+            <line x1="46" y1="94" x2="96" y2="86" stroke="#64748b" stroke-width="6" stroke-linecap="round" />
+            <line x1="188" y1="94" x2="156" y2="28" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" />
+
+            <!-- Sleek Futuristic Frame & Battery Core -->
+            <path d="M 42 54 L 94 46 L 158 34 L 168 58 L 122 88 L 86 88 L 42 54 Z"
+                  fill="#0f172a" stroke="url(#bikeBodyGrad)" stroke-width="3.5" stroke-linejoin="round" />
+
+            <!-- Glowing Battery Pack Inside Frame -->
+            <rect id="bike-battery-core" x="95" y="54" width="44" height="22" rx="5"
+                  fill="#f59e0b" opacity="0.85" />
+
+            <!-- Charging Port Socket (Left side of frame) -->
+            <rect id="bike-charge-port" x="34" y="47" width="12" height="14" rx="3"
+                  fill="#1e293b" stroke="#10b981" stroke-width="2" />
+
+            <!-- Ergonomic Sport Seat -->
+            <path d="M 34 45 Q 62 38 88 45 L 82 52 L 38 52 Z" fill="#1e293b" />
+
+            <!-- Handlebar & Digital Dash -->
+            <path d="M 146 26 L 164 24 L 168 32 L 148 34 Z" fill="#e2e8f0" />
+
+            <!-- Headlight & Speed Beam -->
+            <polygon id="headlight-cone" points="174,40 310,12 310,82"
+                     fill="url(#bikeBodyGrad)" opacity="0.12" />
+            <circle cx="172" cy="42" r="5" fill="#e0f2fe" filter="url(#neonGlow)" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Bottom Timeline Steps -->
+      <div class="scroll-timeline">
+        <div class="step-markers">
+          <div class="step-item active" id="step-1"><span class="step-num">1</span> Parked & Ready</div>
+          <div class="step-item" id="step-2"><span class="step-num">2</span> Plugged In & Fast Charging</div>
+          <div class="step-item" id="step-3"><span class="step-num">3</span> Unplugged at 100%</div>
+          <div class="step-item" id="step-4"><span class="step-num">4</span> Long-Range Launch (180 km)</div>
+        </div>
+        <div class="scroll-hint">
+          <span>Scroll down to animate</span>
+          <strong>↓</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SHOWROOM FLEET SECTION ================= -->
+  <section id="models" class="content-section">
+    <div class="section-header">
+      <h2>Explore Our Electric Fleet</h2>
+      <p>Engineered for zero-emission commuting, rapid DC fast charging, and effortless hill-climbing torque.</p>
+    </div>
+
+    <div class="models-grid">
+      <!-- Model 1 -->
+      <article class="model-card">
+        <div>
+          <span class="model-badge">CITY COMMUTER</span>
+          <h3>VoltRide Urban Lite</h3>
+          <p class="model-tagline">Featherweight step-through frame built for agile daily city rides.</p>
+          <div class="model-visual">
+            <svg width="180" height="90" viewBox="0 0 180 90">
+              <circle cx="40" cy="65" r="20" fill="none" stroke="#38bdf8" stroke-width="5"/>
+              <circle cx="140" cy="65" r="20" fill="none" stroke="#38bdf8" stroke-width="5"/>
+              <path d="M40 65 L80 65 L125 32 L140 65 M80 65 L68 35 L125 32" fill="none" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="spec-list">
+            <div><span>Range</span><strong>110 km</strong></div>
+            <div><span>Top Speed</span><strong>45 km/h</strong></div>
+            <div><span>0–80% Charge</span><strong>45 mins</strong></div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="price-tag">
+            <span>Starting at</span>
+            <strong>₹74,999</strong>
+          </div>
+          <button class="btn-outline" onclick="selectModelForRide('VoltRide Urban Lite')">Test Ride</button>
+        </div>
+      </article>
+
+      <!-- Model 2 -->
+      <article class="model-card" style="border-color: rgba(16, 185, 129, 0.4);">
+        <div>
+          <span class="model-badge" style="background: rgba(16, 185, 129, 0.16); color: var(--accent);">BESTSELLER • HERO MODEL</span>
+          <h3>VoltRide Apex S1</h3>
+          <p class="model-tagline">High-output mid-drive motor with HyperCharge 150kW compatibility.</p>
+          <div class="model-visual">
+            <svg width="180" height="90" viewBox="0 0 180 90">
+              <circle cx="40" cy="65" r="20" fill="none" stroke="#10b981" stroke-width="5"/>
+              <circle cx="140" cy="65" r="20" fill="none" stroke="#10b981" stroke-width="5"/>
+              <path d="M40 65 L85 65 L130 28 L140 65 M45 42 L130 28 L100 62 L65 62 Z" fill="none" stroke="#10b981" stroke-width="4" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="spec-list">
+            <div><span>Range</span><strong>180 km</strong></div>
+            <div><span>Top Speed</span><strong>85 km/h</strong></div>
+            <div><span>0–80% Charge</span><strong>25 mins</strong></div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="price-tag">
+            <span>Starting at</span>
+            <strong>₹1,14,999</strong>
+          </div>
+          <button class="btn-primary" onclick="selectModelForRide('VoltRide Apex S1')">Test Ride</button>
+        </div>
+      </article>
+
+      <!-- Model 3 -->
+      <article class="model-card">
+        <div>
+          <span class="model-badge" style="background: rgba(245, 158, 11, 0.16); color: var(--amber);">ALL-TERRAIN PRO</span>
+          <h3>VoltRide TrailX Pro</h3>
+          <p class="model-tagline">Dual-suspension adventure e-bike with fat-grip tires and 95Nm torque.</p>
+          <div class="model-visual">
+            <svg width="180" height="90" viewBox="0 0 180 90">
+              <circle cx="40" cy="65" r="21" fill="none" stroke="#f59e0b" stroke-width="6"/>
+              <circle cx="140" cy="65" r="21" fill="none" stroke="#f59e0b" stroke-width="6"/>
+              <path d="M40 65 L86 58 L132 25 L140 65 M55 38 L132 25 L108 60 L75 60 Z" fill="none" stroke="#f8fafc" stroke-width="4" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="spec-list">
+            <div><span>Range</span><strong>155 km</strong></div>
+            <div><span>Top Speed</span><strong>75 km/h</strong></div>
+            <div><span>0–80% Charge</span><strong>35 mins</strong></div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="price-tag">
+            <span>Starting at</span>
+            <strong>₹1,39,999</strong>
+          </div>
+          <button class="btn-outline" onclick="selectModelForRide('VoltRide TrailX Pro')">Test Ride</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= CHARGING ECOSYSTEM & SAVINGS CALCULATOR ================= -->
+  <section id="charging-savings" class="content-section">
+    <div class="section-header">
+      <h2>Charge Anywhere. Save Every Kilometer.</h2>
+      <p>Plug into any standard home 15A socket overnight or top up at 450+ VoltRide HyperCharge hubs nationwide.</p>
+    </div>
+
+    <div class="two-col-grid">
+      <!-- Interactive Fuel Savings Calculator -->
+      <div class="panel-box">
+        <h3>Petrol vs. VoltRide Savings Calculator</h3>
+        <p>Slide to set your daily commute distance and see how much you save switching from a petrol two-wheeler to electric.</p>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Daily Riding Distance</span>
+            <span id="km-display" style="color: var(--accent);">40 km / day</span>
+          </div>
+          <input type="range" id="daily-km-slider" min="10" max="120" value="40" />
+        </div>
+
+        <div class="savings-result">
+          <div>
+            <span>Monthly Fuel Savings</span>
+            <strong id="monthly-savings">₹2,640</strong>
+          </div>
+          <div>
+            <span>3-Year Total Savings</span>
+            <strong id="three-year-savings">₹95,040</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charging & Warranty Highlights -->
+      <div class="panel-box">
+        <h3>Showroom Ownership Perks</h3>
+        <ul class="feature-bullets">
+          <li>
+            <div class="bullet-icon">⚡</div>
+            <div>
+              <strong>Free Home Wall-Box Charger</strong>
+              <p style="margin:0.2rem 0 0; font-size:0.86rem;">Complimentary installation at your home or apartment parking bay within 48 hours of delivery.</p>
+            </div>
+          </li>
+          <li>
+            <div class="bullet-icon">🛡️</div>
+            <div>
+              <strong>5-Year / 60,000 km Battery Warranty</strong>
+              <p style="margin:0.2rem 0 0; font-size:0.86rem;">IP67 water- and dust-sealed LFP battery cells built for extreme summer heat and monsoon rides.</p>
+            </div>
+          </li>
+          <li>
+            <div class="bullet-icon">💳</div>
+            <div>
+              <strong>Zero-Downpayment EMI & Exchange</strong>
+              <p style="margin:0.2rem 0 0; font-size:0.86rem;">Instant valuation for your old petrol bike plus low-interest green EV financing at the showroom.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TEST RIDE BOOKING & SHOWROOM DETAILS ================= -->
+  <section id="test-ride" class="content-section">
+    <div class="section-header">
+      <h2>Visit Our Flagship Experience Center</h2>
+      <p>Book a free 30-minute street test ride or drop by to experience our live HyperCharge station in person.</p>
+    </div>
+
+    <div class="booking-grid">
+      <div class="panel-box">
+        <h3>Schedule a Free Test Ride</h3>
+        <p>Choose your preferred e-bike model and time slot. A product specialist will have your bike charged at 100%.</p>
+
+        <form class="ride-form" id="test-ride-form">
+          <div class="form-field">
+            <label for="rider-name">Full Name</label>
+            <input type="text" id="rider-name" placeholder="e.g., Arjun Kumar" required />
+          </div>
+          <div class="form-field">
+            <label for="rider-phone">Phone Number</label>
+            <input type="tel" id="rider-phone" placeholder="+91 98765 43210" required />
+          </div>
+          <div class="form-field">
+            <label for="rider-model">Select E-Bike Model</label>
+            <select id="rider-model">
+              <option value="VoltRide Apex S1">VoltRide Apex S1 (180 km Range)</option>
+              <option value="VoltRide Urban Lite">VoltRide Urban Lite (110 km Range)</option>
+              <option value="VoltRide TrailX Pro">VoltRide TrailX Pro (155 km Range)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="ride-date">Preferred Date</label>
+            <input type="date" id="ride-date" required />
+          </div>
+          <div class="full-span">
+            <button type="submit" class="btn-primary" style="width: 100%; padding: 0.85rem;">Confirm Test Ride Slot</button>
+          </div>
+        </form>
+        <div class="form-confirmation" id="form-confirmation"></div>
+      </div>
+
+      <div class="panel-box showroom-info-card">
+        <div class="info-row">
+          <h4>Flagship Showroom Address</h4>
+          <p>No. 42, Anna Salai (Mount Road), Guindy, Chennai, Tamil Nadu 600032</p>
+        </div>
+        <div class="info-row">
+          <h4>Showroom & Charging Lounge Hours</h4>
+          <p>Monday – Sunday: 9:30 AM – 8:30 PM<br><span style="color: var(--accent); font-size: 0.85rem;">24/7 Outdoor HyperCharge Bay Open</span></p>
+        </div>
+        <div class="info-row">
+          <h4>Direct Sales & Service Desk</h4>
+          <p>Phone: +91 44 2235 8890<br>Email: hello@voltride-ev.in</p>
+        </div>
+        <div>
+          <h4>Service & Spares Guarantee</h4>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">90-minute express service bay with loaner e-bikes available for all registered owners.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 VoltRide Electric Mobility Pvt. Ltd. All rights reserved. • Zero Emissions. Pure Torque.</p>
+  </footer>
+
+  <!-- ================= SCROLL ANIMATION & INTERACTIVITY SCRIPT ================= -->
+  <script>
+    const wrapper = document.getElementById('scrolly-wrapper');
+    const ebikeGroup = document.getElementById('ebike-group');
+    const chargerPlug = document.getElementById('charger-plug');
+    const chargingCable = document.getElementById('charging-cable');
+    const chargingCableGlow = document.getElementById('charging-cable-glow');
+    const chargerLed = document.getElementById('charger-led');
+    const bikeBatteryCore = document.getElementById('bike-battery-core');
+    const rearWheel = document.getElementById('rear-wheel');
+    const frontWheel = document.getElementById('front-wheel');
+    const roadDashes = document.getElementById('road-dashes');
+    const distanceMarkers = document.getElementById('distance-markers');
+    const headlightCone = document.getElementById('headlight-cone');
+
+    // HUD & Telemetry elements
+    const stageLabel = document.getElementById('stage-label');
+    const stageTitle = document.getElementById('stage-title');
+    const stageDesc = document.getElementById('stage-desc');
+    const telemetryStatus = document.getElementById('telemetry-status');
+    const batteryFill = document.getElementById('battery-fill');
+    const metricBattery = document.getElementById('metric-battery');
+    const metricSpeed = document.getElementById('metric-speed');
+    const metricDistance = document.getElementById('metric-distance');
+
+    const step1 = document.getElementById('step-1');
+    const step2 = document.getElementById('step-2');
+    const step3 = document.getElementById('step-3');
+    const step4 = document.getElementById('step-4');
+
+    function lerp(start, end, t) {
+      return start + (end - start) * Math.min(Math.max(t, 0), 1);
+    }
+
+    function updateScrollAnimation() {
+      const rect = wrapper.getBoundingClientRect();
+      const scrollableDistance = wrapper.offsetHeight - window.innerHeight;
+      const scrolled = -rect.top;
+      const progress = Math.min(Math.max(scrolled / scrollableDistance, 0), 1);
+
+      // Reset step highlights
+      [step1, step2, step3, step4].forEach(el => el.classList.remove('active'));
+
+      // STAGE 1 (0.00 -> 0.22): Bike positioned at showroom, plug moves to connect to bike
+      if (progress < 0.22) {
+        const t = progress / 0.22;
+        step1.classList.add('active');
+
+        const bikeX = lerp(295, 276, t);
+        const plugX = lerp(218, 286, t); // Moves right into bike charging port (276 + 34 - 24 = 286)
+        const plugY = 192;
+
+        ebikeGroup.setAttribute('transform', `translate(${bikeX}, 148)`);
+        chargerPlug.setAttribute('transform', `translate(${plugX}, ${plugY})`);
+
+        const cablePath = `M 198 196 C 225 250, ${plugX - 15} 250, ${plugX} ${plugY + 7}`;
+        chargingCable.setAttribute('d', cablePath);
+        chargingCableGlow.setAttribute('d', cablePath);
+        chargingCableGlow.setAttribute('opacity', '0');
+        chargingCableGlow.classList.remove('cable-energy-flow');
+
+        chargerLed.setAttribute('fill', '#f59e0b');
+        bikeBatteryCore.setAttribute('fill', '#f59e0b');
+        roadDashes.classList.remove('road-dashes-moving');
+        distanceMarkers.setAttribute('opacity', '0');
+        headlightCone.setAttribute('opacity', '0.12');
+
+        stageLabel.textContent = 'Stage 01 • Docking at Charger';
+        stageTitle.textContent = 'Meet the VoltRide Apex S1';
+        stageDesc.textContent = 'Keep scrolling to connect the 150kW HyperCharge cable directly into the Apex S1 frame.';
+        telemetryStatus.textContent = t > 0.85 ? 'CONNECTED' : 'DOCKING...';
+        telemetryStatus.style.color = '#f59e0b';
+
+        batteryFill.style.width = '22%';
+        metricBattery.textContent = '22%';
+        metricSpeed.textContent = '0 km/h';
+        metricDistance.textContent = '0.0 km';
+      }
+      // STAGE 2 (0.22 -> 0.52): Plugged in! Battery charges from 22% to 100% with glowing energy pulses
+      else if (progress < 0.52) {
+        const t = (progress - 0.22) / 0.30;
+        step2.classList.add('active');
+
+        const bikeX = 276;
+        const plugX = 286;
+        const plugY = 192;
+
+        ebikeGroup.setAttribute('transform', `translate(${bikeX}, 148)`);
+        chargerPlug.setAttribute('transform', `translate(${plugX}, ${plugY})`);
+
+        const cablePath = `M 198 196 C 225 250, ${plugX - 15} 250, ${plugX} ${plugY + 7}`;
+        chargingCable.setAttribute('d', cablePath);
+        chargingCableGlow.setAttribute('d', cablePath);
+        chargingCableGlow.setAttribute('opacity', '1');
+        chargingCableGlow.classList.add('cable-energy-flow');
+
+        const currentPct = Math.round(lerp(22, 100, t));
+        chargerLed.setAttribute('fill', '#10b981');
+        bikeBatteryCore.setAttribute('fill', currentPct > 80 ? '#10b981' : '#38bdf8');
+        roadDashes.classList.remove('road-dashes-moving');
+        distanceMarkers.setAttribute('opacity', '0');
+        headlightCone.setAttribute('opacity', '0.22');
+
+        stageLabel.textContent = 'Stage 02 • HyperCharge Active';
+        stageTitle.textContent = `Fast Charging: ${currentPct}% Power`;
+        stageDesc.textContent = 'High-density LFP cells absorb 150kW of clean energy—reaching full 180 km range in minutes.';
+        telemetryStatus.textContent = currentPct === 100 ? '100% CHARGED' : 'CHARGING ⚡';
+        telemetryStatus.style.color = '#10b981';
+
+        batteryFill.style.width = `${currentPct}%`;
+        metricBattery.textContent = `${currentPct}%`;
+        metricSpeed.textContent = '0 km/h';
+        metricDistance.textContent = '0.0 km';
+      }
+      // STAGE 3 (0.52 -> 0.68): Unplugging! Cable retracts back to station holster
+      else if (progress < 0.68) {
+        const t = (progress - 0.52) / 0.16;
+        step3.classList.add('active');
+
+        const bikeX = lerp(276, 315, t);
+        const plugX = lerp(286, 212, t); // Retracts back to charger holster
+        const plugY = 192;
+
+        ebikeGroup.setAttribute('transform', `translate(${bikeX}, 148)`);
+        chargerPlug.setAttribute('transform', `translate(${plugX}, ${plugY})`);
+
+        const cablePath = `M 198 196 C 215 245, ${plugX - 10} 245, ${plugX} ${plugY + 7}`;
+        chargingCable.setAttribute('d', cablePath);
+        chargingCableGlow.setAttribute('d', cablePath);
+        chargingCableGlow.setAttribute('opacity', '0');
+        chargingCableGlow.classList.remove('cable-energy-flow');
+
+        const wheelAngle = t * 140;
+        rearWheel.setAttribute('transform', `translate(46, 94) rotate(${wheelAngle})`);
+        frontWheel.setAttribute('transform', `translate(188, 94) rotate(${wheelAngle})`);
+
+        chargerLed.setAttribute('fill', '#38bdf8');
+        bikeBatteryCore.setAttribute('fill', '#10b981');
+        roadDashes.classList.remove('road-dashes-moving');
+        distanceMarkers.setAttribute('opacity', String(t * 0.6));
+        headlightCone.setAttribute('opacity', '0.35');
+
+        stageLabel.textContent = 'Stage 03 • Auto-Unplugged';
+        stageTitle.textContent = 'Unplugged & Ready to Launch';
+        stageDesc.textContent = 'With 100% battery locked in, the coupler releases cleanly and the Apex S1 engages Sport Mode.';
+        telemetryStatus.textContent = 'UNPLUGGED • READY';
+        telemetryStatus.style.color = '#38bdf8';
+
+        batteryFill.style.width = '100%';
+        metricBattery.textContent = '100%';
+        metricSpeed.textContent = `${Math.round(lerp(0, 28, t))} km/h`;
+        metricDistance.textContent = `${lerp(0, 12, t).toFixed(1)} km`;
+      }
+      // STAGE 4 (0.68 -> 1.00): E-Bike accelerates and travels a long distance across the highway!
+      else {
+        const t = (progress - 0.68) / 0.32;
+        step4.classList.add('active');
+
+        // Smooth acceleration curve across the viewport
+        const easeOut = 1 - Math.pow(1 - t, 1.6);
+        const bikeX = lerp(315, 930, easeOut);
+        const plugX = 212;
+        const plugY = 192;
+
+        ebikeGroup.setAttribute('transform', `translate(${bikeX}, 148)`);
+        chargerPlug.setAttribute('transform', `translate(${plugX}, ${plugY})`);
+        chargingCable.setAttribute('d', 'M 198 196 C 208 242, 212 242, 212 199');
+        chargingCableGlow.setAttribute('opacity', '0');
+
+        // Spin wheels fast
+        const wheelAngle = 140 + t * 1440;
+        rearWheel.setAttribute('transform', `translate(46, 94) rotate(${wheelAngle})`);
+        frontWheel.setAttribute('transform', `translate(188, 94) rotate(${wheelAngle})`);
+
+        roadDashes.classList.add('road-dashes-moving');
+        distanceMarkers.setAttribute('opacity', '1');
+        headlightCone.setAttribute('opacity', '0.45');
+
+        const speed = Math.round(lerp(28, 85, Math.min(t * 1.4, 1)));
+        const distance = lerp(12, 180, t);
+        const remainingBat = Math.round(lerp(100, 88, t));
+
+        stageLabel.textContent = 'Stage 04 • Long-Range Cruising';
+        stageTitle.textContent = '180 km Real-World Range';
+        stageDesc.textContent = 'Effortless electric torque carries you across city highways and weekend getaways on a single charge.';
+        telemetryStatus.textContent = 'SPORT MODE • CRUISING';
+        telemetryStatus.style.color = '#10b981';
+
+        batteryFill.style.width = `${remainingBat}%`;
+        metricBattery.textContent = `${remainingBat}%`;
+        metricSpeed.textContent = `${speed} km/h`;
+        metricDistance.textContent = `${distance.toFixed(1)} km`;
+      }
+    }
+
+    window.addEventListener('scroll', updateScrollAnimation, { passive: true });
+    window.addEventListener('resize', updateScrollAnimation);
+    updateScrollAnimation();
+
+    // ================= SAVINGS CALCULATOR =================
+    const kmSlider = document.getElementById('daily-km-slider');
+    const kmDisplay = document.getElementById('km-display');
+    const monthlySavings = document.getElementById('monthly-savings');
+    const threeYearSavings = document.getElementById('three-year-savings');
+
+    function updateSavings() {
+      const dailyKm = parseInt(kmSlider.value, 10);
+      kmDisplay.textContent = `${dailyKm} km / day`;
+      // Approx ₹2.20 saved per km compared to petrol scooter
+      const monthly = Math.round(dailyKm * 30 * 2.2);
+      const threeYear = monthly * 36;
+      monthlySavings.textContent = `₹${monthly.toLocaleString('en-IN')}`;
+      threeYearSavings.textContent = `₹${threeYear.toLocaleString('en-IN')}`;
+    }
+
+    kmSlider.addEventListener('input', updateSavings);
+    updateSavings();
+
+    // ================= TEST RIDE BOOKING INTERACTION =================
+    function selectModelForRide(modelName) {
+      const select = document.getElementById('rider-model');
+      select.value = modelName;
+      document.getElementById('test-ride').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    const rideForm = document.getElementById('test-ride-form');
+    const formConfirmation = document.getElementById('form-confirmation');
+
+    // Set default date to tomorrow
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    document.getElementById('ride-date').value = tomorrow.toISOString().split('T')[0];
+
+    rideForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('rider-name').value;
+      const model = document.getElementById('rider-model').value;
+      const date = document.getElementById('ride-date').value;
+
+      formConfirmation.style.display = 'block';
+      formConfirmation.innerHTML = `<strong>Confirmed, ${name}!</strong> Your <strong>${model}</strong> will be charged to 100% and waiting at our Anna Salai Showroom on <strong>${date}</strong>.`;
+      rideForm.reset();
+    });
+  </script>
+</body>
+</html>
