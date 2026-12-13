@@ -1,144 +1,1591 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ali Hamza — Software Engineer & Full-Stack Developer</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Plus Jakarta Sans & Outfit for sketchy / modern hybrid feel -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                    },
-                    colors: {
-                        theme: {
-                            orange: '#E85D04',
-                            'orange-light': '#FFF7ED',
-                            'orange-hover': '#D04E00',
-                            dark: '#111827',
-                            muted: '#4B5563',
-                            bg: '#FAF9F6',
-                            card: '#FFFFFF',
-                            border: '#E5E7EB',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background-color: #FAF9F6;
-            background-image: radial-gradient(#E85D04 0.5px, transparent 0.5px), radial-gradient(#E85D04 0.5px, #FAF9F6 0.5px);
-            background-size: 40px 40px;
-            background-position: 0 0, 20px 20px;
-            background-opacity: 0.015;
-        }
-        .hand-drawn-border {
-            border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
-        }
-        .hand-drawn-dashed {
-            background-image: repeating-linear-gradient(90deg, #E85D04, #E85D04 8px, transparent 8px, transparent 16px);
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ali Hamza — Software Engineer & Full-Stack Developer</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              orange: '#E86C2A',
+              orangeHover: '#D65A1A',
+              peach: '#F8EFEA',
+              peachLight: '#FDF6F2',
+              grayCard: '#F7F7F7',
+              grayWork: '#F3F4F6',
+              charcoal: '#1A1A1A',
+              muted: '#5A5A5A',
+              subtle: '#8A8A8A',
+            },
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 8px 30px rgba(0, 0, 0, 0.04)',
+            cardHover: '0 14px 34px rgba(232, 108, 42, 0.12)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1A1A1A;
+      background-color: #FFFFFF;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    /* Hand-drawn subtle accent underline */
+    .accent-stroke {
+      position: relative;
+      display: inline-block;
+    }
+    .accent-stroke::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 44px;
+      height: 3px;
+      background-color: #E86C2A;
+      border-radius: 999px;
+      transform: rotate(-1.5deg);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFFFFF;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #E2E2E2;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E86C2A;
+    }
+  </style>
 </head>
-<body class="font-sans text-theme-dark bg-theme-bg antialiased selection:bg-theme-orange selection:text-white">
+<body class="bg-white text-[#1A1A1A] antialiased selection:bg-[#E86C2A]/20 selection:text-[#E86C2A]">
 
-    <!-- Header / Navigation -->
-    <header class="sticky top-0 z-50 bg-theme-bg/90 backdrop-blur-md border-b border-gray-200/50">
-        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-1 text-2xl font-extrabold tracking-tight">
-                AH<span class="text-theme-orange text-3xl">.</span>
-            </a>
-            
-            <nav class="hidden md:flex items-center gap-8 text-[15px] font-medium text-gray-700">
-                <a href="#home" class="relative text-theme-dark font-semibold after:absolute after:-bottom-2 after:left-1/2 after:-translate-x-1/2 after:w-5 after:h-1 after:bg-theme-orange after:rounded-full">Home</a>
-                <a href="#about" class="hover:text-theme-orange transition-colors">About</a>
-                <a href="#skills" class="hover:text-theme-orange transition-colors">Skills</a>
-                <a href="#work" class="hover:text-theme-orange transition-colors">Work</a>
-                <a href="#experience" class="hover:text-theme-orange transition-colors">Experience</a>
-                <a href="#contact" class="hover:text-theme-orange transition-colors">Contact</a>
-            </nav>
+  <!-- ==================== 1. NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-transparent transition-all duration-200" id="navbar">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <!-- Left Logo: AH. -->
+      <a href="#home" class="font-heading text-2xl sm:text-[26px] font-extrabold tracking-tight text-[#1A1A1A] flex items-baseline select-none">
+        <span>A</span><span class="text-[#1A1A1A]">H</span><span class="text-[#E86C2A]">.</span>
+      </a>
 
-            <a href="#contact" class="inline-flex items-center gap-2 bg-theme-dark text-white text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-theme-orange border border-theme-dark transition-all duration-300 shadow-sm">
-                Let's Talk <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </a>
-        </div>
-    </header>
+      <!-- Center/Right Navigation Links (Desktop) -->
+      <nav class="hidden md:flex items-center space-x-8 text-[14px] font-medium">
+        <a href="#home" data-nav="home" class="nav-link relative py-1 text-[#E86C2A] font-semibold transition-colors">
+          Home
+          <span class="nav-indicator absolute left-0 -bottom-0.5 w-5 h-[2.5px] bg-[#E86C2A] rounded-full transition-all"></span>
+        </a>
+        <a href="#about" data-nav="about" class="nav-link relative py-1 text-[#1A1A1A] hover:text-[#E86C2A] transition-colors">
+          About
+          <span class="nav-indicator hidden absolute left-0 -bottom-0.5 w-5 h-[2.5px] bg-[#E86C2A] rounded-full transition-all"></span>
+        </a>
+        <a href="#skills" data-nav="skills" class="nav-link relative py-1 text-[#1A1A1A] hover:text-[#E86C2A] transition-colors">
+          Skills
+          <span class="nav-indicator hidden absolute left-0 -bottom-0.5 w-5 h-[2.5px] bg-[#E86C2A] rounded-full transition-all"></span>
+        </a>
+        <a href="#work" data-nav="work" class="nav-link relative py-1 text-[#1A1A1A] hover:text-[#E86C2A] transition-colors">
+          Work
+          <span class="nav-indicator hidden absolute left-0 -bottom-0.5 w-5 h-[2.5px] bg-[#E86C2A] rounded-full transition-all"></span>
+        </a>
+        <a href="#experience" data-nav="experience" class="nav-link relative py-1 text-[#1A1A1A] hover:text-[#E86C2A] transition-colors">
+          Experience
+          <span class="nav-indicator hidden absolute left-0 -bottom-0.5 w-5 h-[2.5px] bg-[#E86C2A] rounded-full transition-all"></span>
+        </a>
+        <a href="#contact" data-nav="contact" class="nav-link relative py-1 text-[#1A1A1A] hover:text-[#E86C2A] transition-colors">
+          Contact
+          <span class="nav-indicator hidden absolute left-0 -bottom-0.5 w-5 h-[2.5px] bg-[#E86C2A] rounded-full transition-all"></span>
+        </a>
+      </nav>
 
-    <!-- Hero Section -->
-    <section id="home" class="max-w-6xl mx-auto px-6 py-12 md:py-20 flex flex-col md:flex-row items-center gap-12 relative">
-        <div class="flex-1 space-y-6">
-            <div class="inline-flex items-center gap-2 text-sm font-bold text-theme-orange bg-theme-orange-light px-3 py-1 rounded-full border border-orange-200/60">
+      <!-- Right CTA Button + Mobile Hamburger -->
+      <div class="flex items-center gap-3">
+        <button
+          onclick="openContactModal()"
+          class="group inline-flex items-center gap-2 bg-[#1A1A1A] hover:bg-[#E86C2A] text-white text-[13px] sm:text-[14px] font-medium px-5 py-2.5 rounded-full transition-all duration-200 shadow-sm cursor-pointer"
+        >
+          <span>Let's Talk</span>
+          <svg class="w-3.5 h-3.5 text-[#E86C2A] group-hover:text-white group-hover:translate-x-0.5 transition-all" viewBox="0 0 16 16" fill="none">
+            <path d="M3.333 8h9.334M8.667 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-btn"
+          aria-label="Toggle Menu"
+          class="md:hidden p-2.5 rounded-xl border border-gray-200 text-[#1A1A1A] hover:border-[#E86C2A] hover:text-[#E86C2A] transition-colors"
+        >
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-100 px-6 py-5 space-y-3 shadow-lg">
+      <a href="#home" class="mobile-nav-link block py-2 text-[15px] font-semibold text-[#E86C2A]">Home</a>
+      <a href="#about" class="mobile-nav-link block py-2 text-[15px] font-medium text-[#1A1A1A] hover:text-[#E86C2A]">About</a>
+      <a href="#skills" class="mobile-nav-link block py-2 text-[15px] font-medium text-[#1A1A1A] hover:text-[#E86C2A]">Skills</a>
+      <a href="#work" class="mobile-nav-link block py-2 text-[15px] font-medium text-[#1A1A1A] hover:text-[#E86C2A]">Work</a>
+      <a href="#experience" class="mobile-nav-link block py-2 text-[15px] font-medium text-[#1A1A1A] hover:text-[#E86C2A]">Experience</a>
+      <a href="#contact" class="mobile-nav-link block py-2 text-[15px] font-medium text-[#1A1A1A] hover:text-[#E86C2A]">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="home" class="pt-8 pb-16 sm:pt-12 sm:pb-24">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          <!-- Left Column -->
+          <div class="lg:col-span-6 space-y-5">
+            <div class="inline-block">
+              <p class="text-[14px] sm:text-[15px] font-semibold text-[#1A1A1A] tracking-tight">
                 Hi, I'm
+              </p>
+              <div class="w-8 h-[2.5px] bg-[#E86C2A] rounded-full mt-1"></div>
             </div>
-            <h1 class="text-5xl md:text-6xl font-extrabold leading-tight text-theme-dark">
-                Ali <span class="text-theme-orange relative">Hamza</span>
+
+            <h1 class="font-heading text-[44px] sm:text-[56px] lg:text-[62px] font-extrabold leading-[1.08] tracking-tight text-[#1A1A1A]">
+              Ali <span class="text-[#E86C2A]">Hamza</span>
             </h1>
-            <p class="text-lg md:text-xl font-semibold text-gray-700">
-                Software Engineer & Full-Stack Developer
+
+            <p class="text-[16px] sm:text-[18px] font-semibold text-[#4A4A4A]">
+              Software Engineer &amp; Full-Stack Developer
             </p>
-            <p class="text-gray-600 max-w-lg leading-relaxed text-[16px]">
-                I build digital products that solve real problems and create meaningful impact. From idea to deployment, I turn complex challenges into simple, beautiful solutions.
+
+            <p class="text-[15px] sm:text-[15.5px] leading-[1.75] text-[#5A5A5A] max-w-md">
+              I build digital products that solve real problems and create meaningful impact. From idea to deployment, I turn complex challenges into simple, beautiful solutions.
             </p>
-            <div class="flex flex-wrap gap-4 pt-2">
-                <a href="#work" class="inline-flex items-center gap-2 bg-theme-orange text-white font-semibold px-6 py-3 rounded-full hover:bg-theme-orange-hover transition-all duration-300 shadow-md shadow-orange-500/10 hover:shadow-orange-500/20">
-                    View My Work <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                </a>
-                <a href="#" class="inline-flex items-center gap-2 bg-transparent text-theme-dark border-2 border-theme-dark font-semibold px-6 py-3 rounded-full hover:bg-gray-50 transition-all duration-300">
-                    Download CV <i data-lucide="download" class="w-4 h-4"></i>
-                </a>
+
+            <!-- CTA Buttons -->
+            <div class="pt-3 flex flex-wrap items-center gap-4">
+              <a
+                href="#work"
+                class="inline-flex items-center justify-center gap-2.5 bg-[#E86C2A] hover:bg-[#D65A1A] text-white text-[14px] font-semibold px-6 py-3.5 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md"
+              >
+                <span>View My Work</span>
+                <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none">
+                  <path d="M3.333 8h9.334M8.667 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+
+              <button
+                onclick="downloadCV()"
+                class="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-[#FDF6F2] text-[#1A1A1A] border border-[#1A1A1A]/75 hover:border-[#E86C2A] text-[14px] font-semibold px-6 py-3.5 rounded-xl transition-all duration-200 cursor-pointer"
+              >
+                <span>Download CV</span>
+                <svg class="w-4 h-4 text-[#E86C2A]" viewBox="0 0 16 16" fill="none">
+                  <path d="M8 2.667v8M4.667 7.333L8 10.667l3.333-3.334M2.667 13.333h10.666" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
             </div>
+          </div>
+
+          <!-- Right Column: Editorial Hand-Drawn Illustration (Developer on Orange Beanbag) -->
+          <div class="lg:col-span-6 flex justify-center lg:justify-end">
+            <div class="w-full max-w-[490px]">
+              <svg viewBox="0 0 540 430" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+                <!-- Floor Line -->
+                <line x1="25" y1="402" x2="515" y2="402" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
+
+                <!-- Hanging Lamp -->
+                <line x1="168" y1="10" x2="168" y2="95" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
+                <path d="M161 95H175V103H161V95Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/>
+                <path d="M126 135C126 112 145 102 168 102C191 102 210 112 210 135H126Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.2" stroke-linejoin="round"/>
+                <!-- Warm Light Bulb & Glow Rays -->
+                <path d="M156 135C156 142 161 147 168 147C175 147 180 142 180 135H156Z" fill="#E86C2A" stroke="#1A1A1A" stroke-width="2"/>
+                <line x1="168" y1="153" x2="168" y2="161" stroke="#E86C2A" stroke-width="2" stroke-linecap="round"/>
+                <line x1="152" y1="149" x2="147" y2="156" stroke="#E86C2A" stroke-width="2" stroke-linecap="round"/>
+                <line x1="184" y1="149" x2="189" y2="156" stroke="#E86C2A" stroke-width="2" stroke-linecap="round"/>
+
+                <!-- Floating Wall Shelf -->
+                <rect x="366" y="102" width="152" height="8" rx="3" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/>
+                <path d="M384 110V121M500 110V121" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
+
+                <!-- Books on Shelf -->
+                <rect x="382" y="54" width="14" height="48" rx="2" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/>
+                <line x1="386" y1="64" x2="392" y2="64" stroke="#1A1A1A" stroke-width="1.6"/>
+                <rect x="396" y="46" width="16" height="56" rx="2" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/>
+                <line x1="400" y1="58" x2="408" y2="58" stroke="#1A1A1A" stroke-width="1.6"/>
+                <path d="M412 52L426 49L435 100L421 102L412 52Z" fill="#E86C2A" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
+
+                <!-- Potted Plant on Shelf -->
+                <path d="M454 74H490L484 102H460L454 74Z" fill="#E86C2A" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
+                <rect x="451" y="69" width="42" height="6" rx="2" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/>
+                <!-- Leaves -->
+                <path d="M472 69C472 52 460 44 452 46C454 57 464 64 472 69Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M472 69C472 48 484 40 493 43C490 55 480 63 472 69Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M472 69C468 48 470 34 474 28C479 36 479 52 472 69Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
+
+                <!-- Large Orange Beanbag Chair -->
+                <path
+                  d="M275 182C325 162 405 170 436 226C465 278 468 352 426 392C405 403 330 403 255 401C185 399 135 385 130 340C125 292 182 218 275 182Z"
+                  fill="#E86C2A"
+                  stroke="#1A1A1A"
+                  stroke-width="2.4"
+                  stroke-linejoin="round"
+                />
+                <!-- Beanbag Crease Lines -->
+                <path d="M402 224C425 258 430 318 408 362" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M352 385C375 385 394 380 406 372" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round"/>
+
+                <!-- Developer Character -->
+                <!-- Back Arm -->
+                <path d="M242 216L210 264L235 274" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- White T-Shirt Torso -->
+                <path
+                  d="M245 196C262 186 296 184 316 198C334 211 344 248 338 282C312 292 262 292 236 278C232 246 234 206 245 196Z"
+                  fill="#FFFFFF"
+                  stroke="#1A1A1A"
+                  stroke-width="2.3"
+                  stroke-linejoin="round"
+                />
+
+                <!-- Black Pants & Legs -->
+                <path
+                  d="M242 276C275 284 318 283 336 280C336 300 315 316 286 320L215 325L188 386L158 375L186 294C192 280 212 274 242 276Z"
+                  fill="#1A1A1A"
+                  stroke="#1A1A1A"
+                  stroke-width="2.2"
+                  stroke-linejoin="round"
+                />
+                <!-- Front Leg Overlap -->
+                <path
+                  d="M214 294L154 296L122 374L92 363L126 274C133 260 152 256 175 258L246 266"
+                  fill="#1A1A1A"
+                  stroke="#1A1A1A"
+                  stroke-width="2.2"
+                  stroke-linejoin="round"
+                />
+                <!-- White Pant Cuffs -->
+                <path d="M90 364L124 376L120 385L86 373L90 364Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/>
+                <path d="M156 376L190 388L186 397L152 385L156 376Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/>
+
+                <!-- Sneakers -->
+                <!-- Left Sneaker -->
+                <path d="M86 373L118 385L118 398H56C56 388 68 383 82 382L86 373Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M56 395H118V401H56V395Z" fill="#E86C2A" stroke="#1A1A1A" stroke-width="1.8"/>
+                <line x1="78" y1="382" x2="84" y2="387" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round"/>
+
+                <!-- Right Sneaker -->
+                <path d="M152 385L184 396L184 401H124C124 392 135 388 148 387L152 385Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M124 397H184V402H124V397Z" fill="#E86C2A" stroke="#1A1A1A" stroke-width="1.8"/>
+
+                <!-- Laptop on Lap -->
+                <path d="M126 276H246" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/>
+                <path d="M112 206C111 202 114 199 118 199H198C202 199 205 202 206 206L218 275H124L112 206Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.3" stroke-linejoin="round"/>
+                <!-- Orange Circle Logo on Laptop Lid -->
+                <circle cx="164" cy="236" r="8" fill="#E86C2A" stroke="#1A1A1A" stroke-width="1.6"/>
+
+                <!-- Front Right Arm & Hand Typing -->
+                <path
+                  d="M312 198C335 204 348 232 344 256C341 270 325 277 296 277H236"
+                  fill="#FFFFFF"
+                  stroke="#1A1A1A"
+                  stroke-width="2.3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <!-- Sleeve Line -->
+                <path d="M306 238C318 242 332 242 344 238" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- Hand -->
+                <path d="M236 270C226 270 220 274 220 277H242" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
+
+                <!-- Neck & Head -->
+                <path d="M274 176V196H294V176" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.2"/>
+                <path
+                  d="M254 148C254 128 269 116 288 116C307 116 320 130 320 150C320 170 305 184 285 184C266 184 254 170 254 148Z"
+                  fill="#FFFFFF"
+                  stroke="#1A1A1A"
+                  stroke-width="2.3"
+                />
+                <!-- Curly Dark Hair -->
+                <path
+                  d="M254 145C248 136 250 120 262 114C266 102 282 96 296 102C312 98 328 108 329 124C337 132 334 148 322 154C320 144 314 136 306 135C298 134 292 140 282 138C272 136 262 138 254 145Z"
+                  fill="#1A1A1A"
+                  stroke="#1A1A1A"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+                <!-- Ear -->
+                <path d="M312 148C318 148 321 153 319 159C317 164 312 164 309 161" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/>
+
+                <!-- Glasses -->
+                <circle cx="264" cy="149" r="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/>
+                <circle cx="286" cy="149" r="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/>
+                <line x1="273" y1="149" x2="277" y2="149" stroke="#1A1A1A" stroke-width="2"/>
+                <line x1="295" y1="149" x2="310" y2="148" stroke="#1A1A1A" stroke-width="2"/>
+                <!-- Eyes & Smile -->
+                <circle cx="263" cy="149" r="2" fill="#1A1A1A"/>
+                <circle cx="285" cy="149" r="2" fill="#1A1A1A"/>
+                <path d="M270 156L267 162H273" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M268 169C272 173 279 173 283 169" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. ABOUT ME SECTION ==================== -->
+    <section id="about" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
+          <!-- Left Column: Hand-drawn Illustration (Developer with Orange Mug by Window & Books) -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="w-full max-w-[380px]">
+              <svg viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+                <!-- Window Frame & Clouds -->
+                <path d="M58 175V95C58 62 84 36 117 36C148 36 173 59 176 89" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
+                <line x1="117" y1="36" x2="117" y2="165" stroke="#1A1A1A" stroke-width="1.8"/>
+                <line x1="58" y1="104" x2="175" y2="104" stroke="#1A1A1A" stroke-width="1.8"/>
+                <!-- Clouds outside window -->
+                <path d="M72 86C72 78 79 73 86 75C90 68 102 69 105 77C111 78 114 84 112 89H72V86Z" stroke="#1A1A1A" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M68 148C68 142 74 138 80 140C84 134 94 135 97 142C102 143 105 148 102 152H68V148Z" stroke="#1A1A1A" stroke-width="1.6" stroke-linejoin="round"/>
+
+                <!-- Developer Torso -->
+                <path
+                  d="M110 312C112 252 128 214 152 204C178 194 222 194 248 206C272 218 286 254 288 312"
+                  fill="#FFFFFF"
+                  stroke="#1A1A1A"
+                  stroke-width="2.3"
+                  stroke-linecap="round"
+                />
+                <!-- Sleeve Lines -->
+                <path d="M148 242L136 286" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
+                <path d="M254 242L264 282" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
+
+                <!-- Neck & Head -->
+                <path d="M188 176V202H212V176" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.2"/>
+                <path
+                  d="M170 142C170 120 186 106 206 106C226 106 240 120 240 142C240 164 225 180 205 180C184 180 170 164 170 142Z"
+                  fill="#FFFFFF"
+                  stroke="#1A1A1A"
+                  stroke-width="2.3"
+                />
+                <!-- Hair -->
+                <path
+                  d="M170 146C162 136 162 116 175 104C184 94 202 92 214 98C228 92 246 102 246 118C246 128 236 134 224 134C214 134 208 128 198 130C188 132 184 142 178 148L170 146Z"
+                  fill="#1A1A1A"
+                  stroke="#1A1A1A"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+                <!-- Ear -->
+                <path d="M174 144C168 144 165 149 167 155C169 160 174 160 177 157" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/>
+                <!-- Face Looking Right -->
+                <circle cx="216" cy="142" r="2.2" fill="#1A1A1A"/>
+                <circle cx="233" cy="142" r="2.2" fill="#1A1A1A"/>
+                <path d="M227 146L232 154H225" stroke="#1A1A1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M216 163C221 167 227 167 231 163" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
+
+                <!-- Steam from Mug -->
+                <path d="M218 228C214 220 222 214 218 206" stroke="#E86C2A" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M230 226C226 218 234 212 230 204" stroke="#E86C2A" stroke-width="1.8" stroke-linecap="round"/>
+
+                <!-- Orange Coffee Mug -->
+                <rect x="208" y="236" width="32" height="36" rx="4" fill="#E86C2A" stroke="#1A1A1A" stroke-width="2.2"/>
+                <path d="M240 244H247C251 244 254 247 254 251V257C254 261 251 264 247 264H240" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
+
+                <!-- Arm Holding Mug -->
+                <path
+                  d="M144 268C164 272 192 268 214 262"
+                  fill="#FFFFFF"
+                  stroke="#1A1A1A"
+                  stroke-width="2.3"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M142 292C172 296 202 288 222 274"
+                  fill="#FFFFFF"
+                  stroke="#1A1A1A"
+                  stroke-width="2.3"
+                  stroke-linecap="round"
+                />
+
+                <!-- Stack of Books on Desk -->
+                <!-- Bottom Book -->
+                <rect x="276" y="294" width="96" height="18" rx="3" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.1"/>
+                <line x1="286" y1="300" x2="364" y2="300" stroke="#1A1A1A" stroke-width="1.4"/>
+                <line x1="286" y1="306" x2="364" y2="306" stroke="#1A1A1A" stroke-width="1.4"/>
+                <rect x="276" y="294" width="12" height="18" rx="2" fill="#E86C2A" stroke="#1A1A1A" stroke-width="2"/>
+
+                <!-- Middle Book -->
+                <rect x="284" y="276" width="86" height="18" rx="3" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.1"/>
+                <line x1="294" y1="283" x2="362" y2="283" stroke="#1A1A1A" stroke-width="1.4"/>
+                <line x1="294" y1="289" x2="362" y2="289" stroke="#1A1A1A" stroke-width="1.4"/>
+
+                <!-- Top Book -->
+                <rect x="279" y="258" width="90" height="18" rx="3" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.1"/>
+                <rect x="279" y="258" width="12" height="18" rx="2" fill="#E86C2A" stroke="#1A1A1A" stroke-width="2"/>
+                <line x1="296" y1="265" x2="360" y2="265" stroke="#1A1A1A" stroke-width="1.4"/>
+                <line x1="296" y1="271" x2="360" y2="271" stroke="#1A1A1A" stroke-width="1.4"/>
+
+                <!-- Desk Surface Line -->
+                <line x1="65" y1="312" x2="385" y2="312" stroke="#1A1A1A" stroke-width="2.3" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right Column: About Text & 2x3 Trait Grid -->
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <h2 class="font-heading text-[28px] sm:text-[32px] font-bold text-[#1A1A1A] accent-stroke">
+                About Me
+              </h2>
+            </div>
+
+            <p class="text-[15px] sm:text-[16px] leading-[1.75] text-[#5A5A5A] pt-1 max-w-xl">
+              Passionate about creating clean, efficient and scalable solutions with great user experiences. I love working with technologies that push the web forward.
+            </p>
+
+            <!-- 2x3 Grid of Traits -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-x-6 gap-y-5 pt-2">
+              <!-- Trait 1: Problem Solver -->
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-[#FDF6F2] text-[#E86C2A] flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 18h6M10 22h4M12 2a7 7 0 00-4 12.75V17h8v-2.25A7 7 0 0012 2z"/>
+                  </svg>
+                </span>
+                <span class="text-[13.5px] font-semibold text-[#1A1A1A]">Problem Solver</span>
+              </div>
+
+              <!-- Trait 2: Detail Oriented -->
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-[#FDF6F2] text-[#E86C2A] flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="9"/>
+                    <circle cx="12" cy="12" r="5"/>
+                    <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+                  </svg>
+                </span>
+                <span class="text-[13.5px] font-semibold text-[#1A1A1A]">Detail Oriented</span>
+              </div>
+
+              <!-- Trait 3: Clean Code Advocate -->
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-[#FDF6F2] text-[#E86C2A] flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 6l-4 12"/>
+                  </svg>
+                </span>
+                <span class="text-[13.5px] font-semibold text-[#1A1A1A]">Clean Code Advocate</span>
+              </div>
+
+              <!-- Trait 4: Always Learning -->
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-[#FDF6F2] text-[#E86C2A] flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.5C10.5 5 8 4.5 4 5v13c4-.5 6.5 0 8 1.5 1.5-1.5 4-2 8-1.5V5c-4-.5-6.5 0-8 1.5z"/>
+                    <line x1="12" y1="6.5" x2="12" y2="19.5"/>
+                  </svg>
+                </span>
+                <span class="text-[13.5px] font-semibold text-[#1A1A1A]">Always Learning</span>
+              </div>
+
+              <!-- Trait 5: Team Player -->
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-[#FDF6F2] text-[#E86C2A] flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="9" cy="8" r="3"/>
+                    <path stroke-linecap="round" d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/>
+                    <circle cx="16.5" cy="9" r="2.5"/>
+                    <path stroke-linecap="round" d="M16.5 14c2.5 0 4.5 1.5 4.5 4"/>
+                  </svg>
+                </span>
+                <span class="text-[13.5px] font-semibold text-[#1A1A1A]">Team Player</span>
+              </div>
+
+              <!-- Trait 6: Curious Mind -->
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-[#FDF6F2] text-[#E86C2A] flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1M4.9 5.9l.7.7M2 13h1M21 13h1M18.4 6.6l.7-.7M9 18h6M10 21h4M12 7a5 5 0 00-3 9v1h6v-1a5 5 0 00-3-9z"/>
+                  </svg>
+                </span>
+                <span class="text-[13.5px] font-semibold text-[#1A1A1A]">Curious Mind</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SKILLS & TECHNOLOGIES SECTION ==================== -->
+    <section id="skills" class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="mb-10">
+          <h2 class="font-heading text-[26px] sm:text-[30px] font-bold text-[#1A1A1A] accent-stroke">
+            Skills &amp; Technologies
+          </h2>
         </div>
 
-        <!-- Hero Illustration (Doodle/Sketch Style) -->
-        <div class="flex-1 flex justify-center relative w-full max-w-md md:max-w-none">
-            <svg viewBox="0 0 500 420" class="w-full h-auto max-w-[450px]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <!-- Hanging Lamp -->
-                <path d="M220,0 L220,60" stroke="#111827" />
-                <path d="M200,60 L240,60 L245,75 L195,75 Z" fill="#FFF" stroke="#111827" />
-                <circle cx="220" cy="85" r="5" fill="#E85D04" stroke="#E85D04" />
-                <path d="M205,95 L210,105 M220,98 L220,108 M235,95 L230,105" stroke="#E85D04" stroke-width="1.5" />
-                
-                <!-- Bookshelf / Plants on Right -->
-                <rect x="360" y="55" width="80" height="10" rx="3" fill="#FFF" stroke="#111827" />
-                <rect x="375" y="25" width="12" height="30" fill="#E85D04" stroke="#111827" />
-                <rect x="388" y="28" width="10" height="27" fill="#FFF" stroke="#111827" />
-                <!-- Plant -->
-                <path d="M415,55 L425,55 L422,45 L418,45 Z" fill="#FFF" stroke="#111827" />
-                <path d="M420,45 Q420,25 410,20 Q420,35 420,45" fill="#E85D04" opacity="0.3" stroke="#111827" />
-                <path d="M420,45 Q425,20 435,22 Q423,35 420,45" fill="#E85D04" opacity="0.3" stroke="#111827" />
-                <path d="M420,45 Q415,30 422,15" stroke="#111827" />
+        <!-- 9 Rounded Square Cards Grid -->
+        <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-3.5 sm:gap-4">
+          <!-- 1. JavaScript -->
+          <div class="group bg-[#F7F7F7] hover:bg-white border border-transparent hover:border-[#E86C2A]/30 rounded-2xl p-4 flex flex-col items-center justify-center text-center aspect-square transition-all duration-200 hover:-translate-y-1 hover:shadow-cardHover">
+            <div class="w-10 h-10 flex items-center justify-center text-[#1A1A1A] group-hover:text-[#E86C2A] transition-colors mb-2">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>
+              </svg>
+            </div>
+            <span class="text-[12px] font-semibold text-[#1A1A1A]">JavaScript</span>
+          </div>
 
-                <!-- Beanbag Chair -->
-                <path d="M210,310 C180,270 160,250 200,200 C240,150 330,150 360,210 C390,260 370,300 350,320 C320,340 240,340 210,310 Z" fill="#FFF7ED" stroke="#E85D04" stroke-width="2.5" />
-                <path d="M190,230 C220,270 300,280 340,240" stroke="#E85D04" stroke-width="1.5" stroke-dasharray="2 3" />
-                
-                <!-- Person Sitting -->
-                <!-- Legs -->
-                <path d="M220,265 C210,290 230,325 240,325 C250,325 260,290 270,270" fill="none" stroke="#111827" stroke-width="2.5" />
-                <path d="M260,270 C280,300 310,325 320,325 C325,325 320,310 295,275" fill="none" stroke="#111827" stroke-width="2.5" />
-                <!-- Shoes -->
-                <path d="M235,325 C230,325 220,332 225,336 L242,336 Z" fill="#E85D04" stroke="#111827" />
-                <path d="M315,325 C310,325 305,332 310,336 L325,336 Z" fill="#E85D04" stroke="#111827" />
-                <!-- Torso / Shirt -->
-                <path d="M260,180 C240,195 245,230 250,265 L295,265 C295,230 300,195 285,180 Z" fill="#FFF" stroke="#111827" stroke-width="2" />
-                <!-- Head & Hair -->
-                <circle cx="270" cy="140" r="15" fill="#FFF" stroke="#111827" stroke-width="2" />
-                <path d="M255,135 Q262,120 280,125 Q285,130 285,140 Q275,135 265,140 Q255,140 255,135" fill="#111827" />
-                <!-- Glasses & Face -->
-                <circle cx="267" cy="142" r="4" stroke="#111827" stroke-width="1.5" />
-                <circle cx="276" cy="142" r="4" stroke="#111827" stroke-width="1.5" />
-                <path d="M270,149 Q273,152 276,149" stroke="#111827" />
-                <!-- Laptop -->
-                <path d="M210,215 L255,222 L245,252 L200,245 Z" fill="#FFF" stroke="#111827" stroke-width="2" />
-                <path d="M245,252 L280,248
+          <!-- 2. TypeScript -->
+          <div class="group bg-[#F7F7F7] hover:bg-white border border-transparent hover:border-[#E86C2A]/30 rounded-2xl p-4 flex flex-col items-center justify-center text-center aspect-square transition-all duration-200 hover:-translate-y-1 hover:shadow-cardHover">
+            <div class="w-10 h-10 flex items-center justify-center text-[#1A1A1A] group-hover:text-[#E86C2A] transition-colors mb-2">
+              <div class="w-7 h-7 rounded-[5px] border-[1.8px] border-current flex items-center justify-center font-heading text-[11px] font-extrabold tracking-tighter">
+                TS
+              </div>
+            </div>
+            <span class="text-[12px] font-semibold text-[#1A1A1A]">TypeScript</span>
+          </div>
+
+          <!-- 3. React.js -->
+          <div class="group bg-[#F7F7F7] hover:bg-white border border-transparent hover:border-[#E86C2A]/30 rounded-2xl p-4 flex flex-col items-center justify-center text-center aspect-square transition-all duration-200 hover:-translate-y-1 hover:shadow-cardHover">
+            <div class="w-10 h-10 flex items-center justify-center text-[#1A1A1A] group-hover:text-[#E86C2A] transition-colors mb-2">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="12" cy="12" r="2" fill="currentColor"/>
+                <ellipse cx="12" cy="12" rx="10" ry="4"/>
+                <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/>
+                <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>
+              </svg>
+            </div>
+            <span class="text-[12px] font-semibold text-[#1A1A1A]">React.js</span>
+          </div>
+
+          <!-- 4. Next.js -->
+          <div class="group bg-[#F7F7F7] hover:bg-white border border-transparent hover:border-[#E86C2A]/30 rounded-2xl p-4 flex flex-col items-center justify-center text-center aspect-square transition-all duration-200 hover:-translate-y-1 hover:shadow-cardHover">
+            <div class="w-10 h-10 flex items-center justify-center text-[#1A1A1A] group-hover:text-[#E86C2A] transition-colors mb-2">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <circle cx="12" cy="12" r="9"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 15V9l7.5 9M15 9v4"/>
+              </svg>
+            </div>
+            <span class="text-[12px] font-semibold text-[#1A1A1A]">Next.js</span>
+          </div>
+
+          <!-- 5. Node.js -->
+          <div class="group bg-[#F7F7F7] hover:bg-white border border-transparent hover:border-[#E86C2A]/30 rounded-2xl p-4 flex flex-col items-center justify-center text-center aspect-square transition-all duration-200 hover:-translate-y-1 hover:shadow-cardHover">
+            <div class="w-10 h-10 flex items-center justify-center text-[#1A1A1A] group-hover:text-[#E86C2A] transition-colors mb-2">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path stroke-linejoin="round" d="M12 2.5L20 7v10l-8 4.5L4 17V7l8-4.5z"/>
+                <text x="12" y="14.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="currentColor" stroke="none" font-family="Plus Jakarta Sans, sans-serif">JS</text>
+              </svg>
+            </div>
+            <span class="text-[12px] font-semibold text-[#1A1A1A]">Node.js</span>
+          </div>
+
+          <!-- 6. MongoDB -->
+          <div class="group bg-[#F7F7F7] hover:bg-white border border-transparent hover:border-[#E86C2A]/30 rounded-2xl p-4 flex flex-col items-center justify-center text-center aspect-square transition-all duration-200 hover:-translate-y-1 hover:shadow-cardHover">
+            <div class="w-10 h-10 flex items-center justify-center text-[#1A1A1A] group-hover:text-[#E86C2A] transition-colors mb-2">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-4 4.5-6 8-6 11.5C6 17.5 8.7 20 12 20s6-2.5 6-5.5C18 11 16 7.5 12 3z"/>
+                <path stroke-linecap="round" d="M12 7v14"/>
+              </svg>
+            </div>
+            <span class="text-[12px] font-semibold text-[#1A1A1A]">MongoDB</span>
+          </div>
+
+          <!-- 7. Tailwind CSS -->
+          <div class="group bg-[#F7F7F7] hover:bg-white border border-transparent hover:border-[#E86C2A]/30 rounded-2xl p-4 flex flex-col items-center justify-center text-center aspect-square transition-all duration-200 hover:-translate-y-1 hover:shadow-cardHover">
+            <div class="w-10 h-10 flex items-center justify-center text-[#1A1A1A] group-hover:text-[#E86C2A] transition-colors mb-2">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 10.5c1-2.5 2.8-3.5 5.5-3.5 3.5 0 4 2.5 6 2.5 1.5 0 2.5-.8 3-2M3 16c1-2.5 2.8-3.5 5.5-3.5 3.5 0 4 2.5 6 2.5 1.5 0 2.5-.8 3-2"/>
+              </svg>
+            </div>
+            <span class="text-[12px] font-semibold text-[#1A1A1A]">Tailwind CSS</span>
+          </div>
+
+          <!-- 8. Git & GitHub -->
+          <div class="group bg-[#F7F7F7] hover:bg-white border border-transparent hover:border-[#E86C2A]/30 rounded-2xl p-4 flex flex-col items-center justify-center text-center aspect-square transition-all duration-200 hover:-translate-y-1 hover:shadow-cardHover">
+            <div class="w-10 h-10 flex items-center justify-center text-[#1A1A1A] group-hover:text-[#E86C2A] transition-colors mb-2">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 00-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>
+              </svg>
+            </div>
+            <span class="text-[12px] font-semibold text-[#1A1A1A]">Git &amp; GitHub</span>
+          </div>
+
+          <!-- 9. More (Interactive Toggle) -->
+          <button
+            id="more-skills-btn"
+            onclick="toggleExtraSkills()"
+            class="group bg-[#F7F7F7] hover:bg-[#FDF6F2] border border-transparent hover:border-[#E86C2A]/40 rounded-2xl p-4 flex flex-col items-center justify-center text-center aspect-square transition-all duration-200 hover:-translate-y-1 hover:shadow-cardHover cursor-pointer"
+          >
+            <div class="w-10 h-10 flex items-center justify-center text-[#1A1A1A] group-hover:text-[#E86C2A] transition-colors mb-2">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="6" cy="12" r="1.8"/>
+                <circle cx="12" cy="12" r="1.8"/>
+                <circle cx="18" cy="12" r="1.8"/>
+              </svg>
+            </div>
+            <span id="more-skills-label" class="text-[12px] font-semibold text-[#1A1A1A] group-hover:text-[#E86C2A]">More</span>
+          </button>
+        </div>
+
+        <!-- Expandable Extra Skills Drawer -->
+        <div id="extra-skills-panel" class="hidden mt-5 bg-[#FDF6F2] border border-[#E86C2A]/20 rounded-2xl p-5 transition-all">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="text-[13px] font-bold text-[#1A1A1A]">Additional Stack &amp; DevOps Tools</span>
+            <button onclick="toggleExtraSkills()" class="text-[12px] font-medium text-[#E86C2A] hover:underline cursor-pointer">Hide</button>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3.5 py-1.5 bg-white rounded-xl text-[12.5px] font-medium text-[#1A1A1A] border border-gray-200/80">Express.js</span>
+            <span class="px-3.5 py-1.5 bg-white rounded-xl text-[12.5px] font-medium text-[#1A1A1A] border border-gray-200/80">PostgreSQL</span>
+            <span class="px-3.5 py-1.5 bg-white rounded-xl text-[12.5px] font-medium text-[#1A1A1A] border border-gray-200/80">Prisma ORM</span>
+            <span class="px-3.5 py-1.5 bg-white rounded-xl text-[12.5px] font-medium text-[#1A1A1A] border border-gray-200/80">Redux Toolkit</span>
+            <span class="px-3.5 py-1.5 bg-white rounded-xl text-[12.5px] font-medium text-[#1A1A1A] border border-gray-200/80">REST &amp; GraphQL APIs</span>
+            <span class="px-3.5 py-1.5 bg-white rounded-xl text-[12.5px] font-medium text-[#1A1A1A] border border-gray-200/80">Stripe &amp; Webhooks</span>
+            <span class="px-3.5 py-1.5 bg-white rounded-xl text-[12.5px] font-medium text-[#1A1A1A] border border-gray-200/80">Docker</span>
+            <span class="px-3.5 py-1.5 bg-white rounded-xl text-[12.5px] font-medium text-[#1A1A1A] border border-gray-200/80">AWS / Vercel</span>
+            <span class="px-3.5 py-1.5 bg-white rounded-xl text-[12.5px] font-medium text-[#1A1A1A] border border-gray-200/80">Figma</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. SELECTED WORK SECTION ==================== -->
+    <section id="work" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- Header Row -->
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+          <h2 class="font-heading text-[26px] sm:text-[30px] font-bold text-[#1A1A1A] accent-stroke">
+            Selected Work
+          </h2>
+
+          <button
+            onclick="openAllProjectsModal()"
+            class="group inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#1A1A1A] hover:text-[#E86C2A] border-b-2 border-[#E86C2A] pb-0.5 transition-colors cursor-pointer"
+          >
+            <span>View All Projects</span>
+            <svg class="w-4 h-4 text-[#E86C2A] group-hover:translate-x-0.5 transition-transform" viewBox="0 0 16 16" fill="none">
+              <path d="M3.333 8h9.334M8.667 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- 3-Column Project Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <!-- Card 1: BigBrains -->
+          <article
+            onclick="openProjectModal('bigbrains')"
+            class="group bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-soft hover:shadow-cardHover hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col"
+          >
+            <!-- Warm Peach Preview Area -->
+            <div class="bg-[#F8EFEA] h-52 flex items-center justify-center p-5 overflow-hidden relative">
+              <svg viewBox="0 0 280 185" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[235px] h-auto group-hover:scale-105 transition-transform duration-300">
+                <!-- Monitor Stand -->
+                <path d="M122 146H158L164 166H116L122 146Z" fill="#1A1A1A"/>
+                <rect x="98" y="165" width="84" height="5" rx="2.5" fill="#1A1A1A"/>
+                <!-- Monitor Outer Frame -->
+                <rect x="34" y="18" width="212" height="130" rx="10" fill="#1A1A1A"/>
+                <!-- Screen Inner -->
+                <rect x="42" y="25" width="196" height="113" rx="5" fill="#FFFFFF"/>
+                <!-- Left Course Panel -->
+                <rect x="48" y="32" width="106" height="99" rx="4" fill="#FAFAFA" stroke="#EBEBEB"/>
+                <rect x="55" y="40" width="44" height="6" rx="3" fill="#1A1A1A"/>
+                <rect x="55" y="51" width="75" height="4" rx="2" fill="#D4D4D4"/>
+                <!-- Course Row 1 -->
+                <rect x="55" y="63" width="92" height="17" rx="3" fill="#FFFFFF" stroke="#ECECEC"/>
+                <circle cx="64" cy="71.5" r="4.5" fill="#E86C2A"/>
+                <rect x="73" y="69" width="42" height="4" rx="2" fill="#1A1A1A"/>
+                <!-- Course Row 2 -->
+                <rect x="55" y="84" width="92" height="17" rx="3" fill="#FFFFFF" stroke="#ECECEC"/>
+                <circle cx="64" cy="92.5" r="4.5" fill="#F4A261"/>
+                <rect x="73" y="90" width="50" height="4" rx="2" fill="#5A5A5A"/>
+                <!-- Course Row 3 -->
+                <rect x="55" y="105" width="92" height="17" rx="3" fill="#FFFFFF" stroke="#ECECEC"/>
+                <circle cx="64" cy="113.5" r="4.5" fill="#E86C2A"/>
+                <rect x="73" y="111" width="38" height="4" rx="2" fill="#5A5A5A"/>
+                <!-- Right Dark Analytics Panel -->
+                <rect x="160" y="32" width="72" height="99" rx="5" fill="#1A1A1A"/>
+                <circle cx="196" cy="54" r="11" fill="#2E2E2E" stroke="#E86C2A" stroke-width="2"/>
+                <rect x="174" y="73" width="44" height="5" rx="2.5" fill="#FFFFFF"/>
+                <rect x="180" y="83" width="32" height="3.5" rx="1.75" fill="#8A8A8A"/>
+                <rect x="172" y="97" width="48" height="10" rx="3" fill="#E86C2A"/>
+                <rect x="172" y="113" width="48" height="10" rx="3" fill="#2E2E2E"/>
+              </svg>
+            </div>
+
+            <!-- Content Area -->
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div class="space-y-2.5">
+                <div class="flex items-center gap-2">
+                  <h3 class="font-heading text-[18px] font-bold text-[#1A1A1A] group-hover:text-[#E86C2A] transition-colors">
+                    BigBrains
+                  </h3>
+                  <svg class="w-4 h-4 text-[#E86C2A] shrink-0" viewBox="0 0 16 16" fill="none">
+                    <path d="M6.667 3.333H3.333v9.334h9.334V9.333M10 2.667h3.333V6M6.667 9.333L13.333 2.667" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <p class="text-[13.5px] leading-[1.65] text-[#5A5A5A]">
+                  E-learning platform with interactive courses, analytics and payments.
+                </p>
+              </div>
+
+              <div class="pt-1 flex flex-wrap items-center gap-2 text-[12px] font-medium text-[#7A7A7A]">
+                <span>Next.js</span>
+                <span class="text-[#E86C2A]">•</span>
+                <span>TypeScript</span>
+                <span class="text-[#E86C2A]">•</span>
+                <span>Tailwind</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: BoardInsight Lahore -->
+          <article
+            onclick="openProjectModal('boardinsight')"
+            class="group bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-soft hover:shadow-cardHover hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col"
+          >
+            <!-- Soft Gray Preview Area -->
+            <div class="bg-[#F3F4F6] h-52 flex items-center justify-center p-5 overflow-hidden relative">
+              <svg viewBox="0 0 280 185" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[235px] h-auto group-hover:scale-105 transition-transform duration-300">
+                <!-- Laptop Screen Frame -->
+                <rect x="44" y="22" width="192" height="122" rx="9" fill="#1A1A1A"/>
+                <rect x="51" y="29" width="178" height="108" rx="4" fill="#FFFFFF"/>
+                <!-- Laptop Base -->
+                <path d="M26 144H254L246 153H34L26 144Z" fill="#D1D5DB" stroke="#1A1A1A" stroke-width="1.6" stroke-linejoin="round"/>
+                <rect x="120" y="144" width="40" height="3" rx="1.5" fill="#9CA3AF"/>
+
+                <!-- Top Bar inside Dashboard -->
+                <rect x="57" y="34" width="166" height="12" rx="2" fill="#F8EFEA"/>
+                <circle cx="64" cy="40" r="2.5" fill="#E86C2A"/>
+                <rect x="71" y="38.5" width="38" height="3" rx="1.5" fill="#1A1A1A"/>
+
+                <!-- Left Student Profile Card -->
+                <rect x="57" y="51" width="58" height="78" rx="4" fill="#FAFAFA" stroke="#E5E7EB"/>
+                <circle cx="86" cy="69" r="11" fill="#F8EFEA" stroke="#1A1A1A" stroke-width="1.4"/>
+                <circle cx="86" cy="66" r="3.5" fill="#1A1A1A"/>
+                <path d="M79 76C80.5 72.5 91.5 72.5 93 76" stroke="#1A1A1A" stroke-width="1.4" stroke-linecap="round"/>
+                <rect x="66" y="86" width="40" height="4" rx="2" fill="#1A1A1A"/>
+                <rect x="71" y="94" width="30" height="3" rx="1.5" fill="#9CA3AF"/>
+                <rect x="65" y="106" width="42" height="14" rx="3" fill="#E86C2A"/>
+
+                <!-- Right Analytics Charts -->
+                <rect x="121" y="51" width="102" height="36" rx="4" fill="#FAFAFA" stroke="#E5E7EB"/>
+                <!-- Line Chart -->
+                <path d="M129 77L144 68L158 73L174 60L190 65L212 56" stroke="#E86C2A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="174" cy="60" r="2.5" fill="#1A1A1A"/>
+                <circle cx="212" cy="56" r="2.5" fill="#E86C2A"/>
+
+                <!-- Bottom Bar Chart -->
+                <rect x="121" y="92" width="102" height="37" rx="4" fill="#FAFAFA" stroke="#E5E7EB"/>
+                <rect x="131" y="110" width="9" height="14" rx="1.5" fill="#D1D5DB"/>
+                <rect x="145" y="104" width="9" height="20" rx="1.5" fill="#E86C2A"/>
+                <rect x="159" y="108" width="9" height="16" rx="1.5" fill="#D1D5DB"/>
+                <rect x="173" y="99" width="9" height="25" rx="1.5" fill="#1A1A1A"/>
+                <rect x="187" y="103" width="9" height="21" rx="1.5" fill="#E86C2A"/>
+                <rect x="201" y="97" width="9" height="27" rx="1.5" fill="#E86C2A"/>
+              </svg>
+            </div>
+
+            <!-- Content Area -->
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div class="space-y-2.5">
+                <div class="flex items-center gap-2">
+                  <h3 class="font-heading text-[18px] font-bold text-[#1A1A1A] group-hover:text-[#E86C2A] transition-colors">
+                    BoardInsight Lahore
+                  </h3>
+                  <svg class="w-4 h-4 text-[#E86C2A] shrink-0" viewBox="0 0 16 16" fill="none">
+                    <path d="M6.667 3.333H3.333v9.334h9.334V9.333M10 2.667h3.333V6M6.667 9.333L13.333 2.667" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <p class="text-[13.5px] leading-[1.65] text-[#5A5A5A]">
+                  Data visualization dashboard for BISE Lahore results (2016–2025).
+                </p>
+              </div>
+
+              <div class="pt-1 flex flex-wrap items-center gap-2 text-[12px] font-medium text-[#7A7A7A]">
+                <span>Next.js</span>
+                <span class="text-[#E86C2A]">•</span>
+                <span>Recharts</span>
+                <span class="text-[#E86C2A]">•</span>
+                <span>Node.js</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: PGS Learning App -->
+          <article
+            onclick="openProjectModal('pgsapp')"
+            class="group bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-soft hover:shadow-cardHover hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col"
+          >
+            <!-- Warm Peach Preview Area -->
+            <div class="bg-[#F8EFEA] h-52 flex items-center justify-center p-5 overflow-hidden relative">
+              <svg viewBox="0 0 280 185" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[235px] h-auto group-hover:scale-105 transition-transform duration-300">
+                <!-- Tilted Smartphone -->
+                <g transform="rotate(11 140 92)">
+                  <rect x="98" y="14" width="84" height="156" rx="15" fill="#1A1A1A"/>
+                  <rect x="103" y="19" width="74" height="146" rx="11" fill="#FFFFFF"/>
+                  <!-- Dynamic Notch -->
+                  <rect x="128" y="24" width="24" height="4.5" rx="2.25" fill="#1A1A1A"/>
+
+                  <!-- Header -->
+                  <rect x="111" y="36" width="38" height="5" rx="2.5" fill="#1A1A1A"/>
+                  <circle cx="164" cy="38.5" r="4.5" fill="#F8EFEA"/>
+
+                  <!-- App Module Card 1 -->
+                  <rect x="110" y="48" width="60" height="28" rx="5" fill="#FDF6F2" stroke="#F3DFD3"/>
+                  <circle cx="121" cy="62" r="6" fill="#E86C2A"/>
+                  <rect x="131" y="57" width="31" height="4" rx="2" fill="#1A1A1A"/>
+                  <rect x="131" y="64" width="22" height="3" rx="1.5" fill="#9CA3AF"/>
+
+                  <!-- App Module Card 2 -->
+                  <rect x="110" y="81" width="60" height="28" rx="5" fill="#FDF6F2" stroke="#F3DFD3"/>
+                  <circle cx="121" cy="95" r="6" fill="#E86C2A"/>
+                  <rect x="131" y="90" width="31" height="4" rx="2" fill="#1A1A1A"/>
+                  <rect x="131" y="97" width="25" height="3" rx="1.5" fill="#9CA3AF"/>
+
+                  <!-- App Module Card 3 -->
+                  <rect x="110" y="114" width="60" height="28" rx="5" fill="#FDF6F2" stroke="#F3DFD3"/>
+                  <circle cx="121" cy="128" r="6" fill="#1A1A1A"/>
+                  <rect x="131" y="123" width="28" height="4" rx="2" fill="#1A1A1A"/>
+                  <rect x="131" y="130" width="20" height="3" rx="1.5" fill="#9CA3AF"/>
+
+                  <!-- Bottom Action Pill -->
+                  <rect x="116" y="149" width="48" height="9" rx="4.5" fill="#E86C2A"/>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Content Area -->
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div class="space-y-2.5">
+                <div class="flex items-center gap-2">
+                  <h3 class="font-heading text-[18px] font-bold text-[#1A1A1A] group-hover:text-[#E86C2A] transition-colors">
+                    PGS Learning App
+                  </h3>
+                  <svg class="w-4 h-4 text-[#E86C2A] shrink-0" viewBox="0 0 16 16" fill="none">
+                    <path d="M6.667 3.333H3.333v9.334h9.334V9.333M10 2.667h3.333V6M6.667 9.333L13.333 2.667" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <p class="text-[13.5px] leading-[1.65] text-[#5A5A5A]">
+                  Secure learning app with DRM protection and role based access.
+                </p>
+              </div>
+
+              <div class="pt-1 flex flex-wrap items-center gap-2 text-[12px] font-medium text-[#7A7A7A]">
+                <span>Next.js</span>
+                <span class="text-[#E86C2A]">•</span>
+                <span>MongoDB</span>
+                <span class="text-[#E86C2A]">•</span>
+                <span>Stripe</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. EXPERIENCE SECTION ==================== -->
+    <section id="experience" class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="mb-12">
+          <h2 class="font-heading text-[26px] sm:text-[30px] font-bold text-[#1A1A1A] accent-stroke">
+            Experience
+          </h2>
+        </div>
+
+        <!-- 3-Column Horizontal Timeline -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
+          <!-- Experience 1 -->
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-[#F7F7F7] flex items-center justify-center text-[#1A1A1A] shrink-0 mt-1">
+              <!-- Briefcase Icon -->
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M10 4h4a2 2 0 012 2v1h3a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9a2 2 0 012-2h3V6a2 2 0 012-2zm4 3V6h-4v1h4z"/>
+              </svg>
+            </div>
+            <div class="flex-1 space-y-1.5">
+              <p class="text-[12px] font-semibold text-[#E86C2A]">2024 – Present</p>
+              <h3 class="font-heading text-[16.5px] font-bold text-[#1A1A1A]">Web Developer</h3>
+              <p class="text-[12.5px] font-semibold text-[#E86C2A]">CodeWingz</p>
+
+              <!-- Horizontal Line with Orange Dot -->
+              <div class="flex items-center py-2">
+                <div class="h-[1px] flex-1 bg-gray-200"></div>
+                <span class="w-2 h-2 rounded-full bg-[#E86C2A] ml-1"></span>
+              </div>
+
+              <p class="text-[13px] leading-[1.65] text-[#5A5A5A]">
+                Building scalable web applications and admin dashboards for clients.
+              </p>
+            </div>
+          </div>
+
+          <!-- Experience 2 -->
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-[#F7F7F7] flex items-center justify-center text-[#1A1A1A] shrink-0 mt-1">
+              <!-- Code Window Icon -->
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <rect x="3" y="4" width="18" height="16" rx="3"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 10L7.5 12l2 2M14.5 10l2 2-2 2M12.5 9.5l-1 5"/>
+              </svg>
+            </div>
+            <div class="flex-1 space-y-1.5">
+              <p class="text-[12px] font-semibold text-[#E86C2A]">2023 – 2024</p>
+              <h3 class="font-heading text-[16.5px] font-bold text-[#1A1A1A]">Full Stack Intern</h3>
+              <p class="text-[12.5px] font-semibold text-[#E86C2A]">Various Projects</p>
+
+              <!-- Horizontal Line with Orange Dot -->
+              <div class="flex items-center py-2">
+                <div class="h-[1px] flex-1 bg-gray-200"></div>
+                <span class="w-2 h-2 rounded-full bg-[#E86C2A] ml-1"></span>
+              </div>
+
+              <p class="text-[13px] leading-[1.65] text-[#5A5A5A]">
+                Worked on real-world projects and APIs using MERN stack.
+              </p>
+            </div>
+          </div>
+
+          <!-- Experience 3 -->
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-[#F7F7F7] flex items-center justify-center text-[#1A1A1A] shrink-0 mt-1">
+              <!-- User Profile Icon -->
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <circle cx="12" cy="8" r="4"/>
+                <path stroke-linecap="round" d="M5 20c0-3.8 3.1-6.5 7-6.5s7 2.7 7 6.5"/>
+              </svg>
+            </div>
+            <div class="flex-1 space-y-1.5">
+              <p class="text-[12px] font-semibold text-[#E86C2A]">2022 – 2023</p>
+              <h3 class="font-heading text-[16.5px] font-bold text-[#1A1A1A]">Freelance Developer</h3>
+              <p class="text-[12.5px] font-semibold text-[#E86C2A]">Self Employed</p>
+
+              <!-- Horizontal Line with Orange Dot -->
+              <div class="flex items-center py-2">
+                <div class="h-[1px] flex-1 bg-gray-200"></div>
+                <span class="w-2 h-2 rounded-full bg-[#E86C2A] ml-1"></span>
+              </div>
+
+              <p class="text-[13px] leading-[1.65] text-[#5A5A5A]">
+                Delivered websites and solutions for startups and businesses.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. MY PROCESS SECTION ==================== -->
+    <section id="process" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="mb-14">
+          <h2 class="font-heading text-[26px] sm:text-[30px] font-bold text-[#1A1A1A] accent-stroke">
+            My Process
+          </h2>
+        </div>
+
+        <!-- 5-Step Horizontal Process Flow -->
+        <div class="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-4">
+          <!-- Connector Dashed Line (Desktop) -->
+          <div class="hidden lg:block absolute top-8 left-[10%] right-[10%] border-t-2 border-dashed border-[#E86C2A]/35 z-0"></div>
+
+          <!-- Step 01: Discover -->
+          <div class="relative z-10 flex flex-col items-center text-center px-2">
+            <div class="w-16 h-16 rounded-full bg-[#FDF6F2] border border-[#F5E3D8] flex items-center justify-center text-[#1A1A1A] mb-4 shadow-xs">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="11" cy="11" r="6.5"/>
+                <path stroke-linecap="round" d="M16 16l4.5 4.5"/>
+              </svg>
+            </div>
+            <span class="text-[12px] font-bold text-[#E86C2A] mb-1">01</span>
+            <h3 class="font-heading text-[15px] font-bold text-[#1A1A1A] mb-1.5">Discover</h3>
+            <p class="text-[12.5px] leading-[1.55] text-[#666666] max-w-[165px]">
+              Understand the problem deeply.
+            </p>
+          </div>
+
+          <!-- Step 02: Design -->
+          <div class="relative z-10 flex flex-col items-center text-center px-2">
+            <div class="w-16 h-16 rounded-full bg-[#FDF6F2] border border-[#F5E3D8] flex items-center justify-center text-[#1A1A1A] mb-4 shadow-xs">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
+              </svg>
+            </div>
+            <span class="text-[12px] font-bold text-[#E86C2A] mb-1">02</span>
+            <h3 class="font-heading text-[15px] font-bold text-[#1A1A1A] mb-1.5">Design</h3>
+            <p class="text-[12.5px] leading-[1.55] text-[#666666] max-w-[165px]">
+              Plan and craft simple solutions.
+            </p>
+          </div>
+
+          <!-- Step 03: Develop -->
+          <div class="relative z-10 flex flex-col items-center text-center px-2">
+            <div class="w-16 h-16 rounded-full bg-[#FDF6F2] border border-[#F5E3D8] flex items-center justify-center text-[#1A1A1A] mb-4 shadow-xs">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 6l-4 12"/>
+              </svg>
+            </div>
+            <span class="text-[12px] font-bold text-[#E86C2A] mb-1">03</span>
+            <h3 class="font-heading text-[15px] font-bold text-[#1A1A1A] mb-1.5">Develop</h3>
+            <p class="text-[12.5px] leading-[1.55] text-[#666666] max-w-[165px]">
+              Write clean code and build features.
+            </p>
+          </div>
+
+          <!-- Step 04: Deploy -->
+          <div class="relative z-10 flex flex-col items-center text-center px-2">
+            <div class="w-16 h-16 rounded-full bg-[#FDF6F2] border border-[#F5E3D8] flex items-center justify-center text-[#1A1A1A] mb-4 shadow-xs">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 00-2.91-.09z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15l-3-3a22 22 0 012-3.95A12.88 12.88 0 0122 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 01-4 2z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+              </svg>
+            </div>
+            <span class="text-[12px] font-bold text-[#E86C2A] mb-1">04</span>
+            <h3 class="font-heading text-[15px] font-bold text-[#1A1A1A] mb-1.5">Deploy</h3>
+            <p class="text-[12.5px] leading-[1.55] text-[#666666] max-w-[165px]">
+              Test throughly and launch.
+            </p>
+          </div>
+
+          <!-- Step 05: Improve -->
+          <div class="relative z-10 flex flex-col items-center text-center px-2">
+            <div class="w-16 h-16 rounded-full bg-[#FDF6F2] border border-[#F5E3D8] flex items-center justify-center text-[#1A1A1A] mb-4 shadow-xs">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 20h16M6 16v-3M10 16v-5M14 16v-7M18 16V7"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 10l4-2 4-2 4-2"/>
+              </svg>
+            </div>
+            <span class="text-[12px] font-bold text-[#E86C2A] mb-1">05</span>
+            <h3 class="font-heading text-[15px] font-bold text-[#1A1A1A] mb-1.5">Improve</h3>
+            <p class="text-[12.5px] leading-[1.55] text-[#666666] max-w-[165px]">
+              Monitor, iterate and improve.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 8. FOOTER / CONTACT SECTION ==================== -->
+  <footer id="contact" class="bg-[#FAFAFA]/70 border-t border-gray-200/80 pt-14 pb-10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12">
+        <!-- Left Column -->
+        <div class="md:col-span-5">
+          <h2 class="font-heading text-[26px] sm:text-[30px] font-extrabold leading-[1.28] text-[#1A1A1A]">
+            Let's build something<br />
+            meaningful <span class="text-[#E86C2A]">together.</span>
+          </h2>
+          <div class="w-11 h-[3px] bg-[#E86C2A] rounded-full mt-2.5 transform -rotate-1"></div>
+        </div>
+
+        <!-- Middle Column: Contact Details -->
+        <div class="md:col-span-4 space-y-4">
+          <a
+            href="mailto:alihamza.dev@gmail.com"
+            class="flex items-center gap-3 text-[14px] font-semibold text-[#1A1A1A] hover:text-[#E86C2A] transition-colors"
+          >
+            <svg class="w-4 h-4 text-[#1A1A1A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <path d="M3 7l9 6 9-6"/>
+            </svg>
+            <span>alihamza.dev@gmail.com</span>
+          </a>
+
+          <a
+            href="tel:+923123456789"
+            class="flex items-center gap-3 text-[14px] font-semibold text-[#1A1A1A] hover:text-[#E86C2A] transition-colors"
+          >
+            <svg class="w-4 h-4 text-[#1A1A1A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.8 19.8 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.12.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0122 16.92z"/>
+            </svg>
+            <span>+92 312 3456789</span>
+          </a>
+
+          <div class="flex items-center gap-3 text-[14px] font-semibold text-[#1A1A1A]">
+            <svg class="w-4 h-4 text-[#1A1A1A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.33-6-10a6 6 0 1112 0c0 4.67-6 10-6 10z"/>
+              <circle cx="12" cy="11" r="2"/>
+            </svg>
+            <span>Lahore, Pakistan</span>
+          </div>
+        </div>
+
+        <!-- Right Column: Let's Connect -->
+        <div class="md:col-span-3 space-y-3.5">
+          <p class="text-[14px] font-bold text-[#1A1A1A]">Let's Connect</p>
+          <div class="flex items-center gap-3">
+            <!-- GitHub -->
+            <a
+              href="https://github.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              class="w-10 h-10 rounded-xl bg-white border border-gray-200 hover:border-[#E86C2A] hover:text-[#E86C2A] text-[#1A1A1A] flex items-center justify-center transition-all hover:-translate-y-0.5 shadow-2xs"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+              </svg>
+            </a>
+
+            <!-- LinkedIn -->
+            <a
+              href="https://linkedin.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              class="w-10 h-10 rounded-xl bg-white border border-gray-200 hover:border-[#E86C2A] hover:text-[#E86C2A] text-[#1A1A1A] flex items-center justify-center transition-all hover:-translate-y-0.5 shadow-2xs"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6.94 5a2 2 0 11-4-.002 2 2 0 014 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/>
+              </svg>
+            </a>
+
+            <!-- Twitter / X -->
+            <a
+              href="https://twitter.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Twitter"
+              class="w-10 h-10 rounded-xl bg-white border border-gray-200 hover:border-[#E86C2A] hover:text-[#E86C2A] text-[#1A1A1A] flex items-center justify-center transition-all hover:-translate-y-0.5 shadow-2xs"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
+              </svg>
+            </a>
+
+            <!-- Email Modal Trigger -->
+            <button
+              onclick="openContactModal()"
+              aria-label="Send Email"
+              class="w-10 h-10 rounded-xl bg-white border border-gray-200 hover:border-[#E86C2A] hover:text-[#E86C2A] text-[#1A1A1A] flex items-center justify-center transition-all hover:-translate-y-0.5 shadow-2xs cursor-pointer"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4.236l-8 5-8-5V6l8 5 8-5v2.236z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright -->
+      <div class="pt-6 border-t border-gray-200/60 text-center">
+        <p class="text-[12.5px] text-[#7A7A7A]">
+          © 2024 Ali Hamza. All rights reserved. <span class="text-[#E86C2A]">🧡</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS & TOAST ==================== -->
+
+  <!-- 1. Project Preview Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-gray-100 relative animate-[fadeIn_0.2s_ease-out]">
+      <button
+        onclick="closeModal('project-modal')"
+        aria-label="Close modal"
+        class="absolute top-5 right-5 w-9 h-9 rounded-full bg-gray-100 hover:bg-[#FDF6F2] text-[#1A1A1A] hover:text-[#E86C2A] flex items-center justify-center transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div id="project-modal-badge" class="inline-block px-3 py-1 rounded-full bg-[#FDF6F2] text-[#E86C2A] text-[12px] font-semibold mb-3">
+        Featured Case Study
+      </div>
+      <h3 id="project-modal-title" class="font-heading text-2xl font-bold text-[#1A1A1A] mb-2">Project Title</h3>
+      <p id="project-modal-desc" class="text-[14.5px] leading-relaxed text-[#5A5A5A] mb-5">Project description</p>
+
+      <div class="bg-[#F7F7F7] rounded-2xl p-4 mb-5 space-y-2">
+        <p class="text-[12px] font-bold uppercase tracking-wider text-[#8A8A8A]">Key Highlights</p>
+        <ul id="project-modal-highlights" class="space-y-1.5 text-[13.5px] text-[#1A1A1A]"></ul>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div id="project-modal-tags" class="flex flex-wrap gap-2"></div>
+        <button
+          onclick="closeModal('project-modal'); openContactModal();"
+          class="inline-flex items-center gap-2 bg-[#E86C2A] hover:bg-[#D65A1A] text-white text-[13.5px] font-semibold px-5 py-2.5 rounded-xl transition-colors cursor-pointer"
+        >
+          <span>Request Live Demo</span>
+          <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none">
+            <path d="M3.333 8h9.334M8.667 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. View All Projects Modal -->
+  <div id="all-projects-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-gray-100 relative max-h-[88vh] overflow-y-auto">
+      <button
+        onclick="closeModal('all-projects-modal')"
+        aria-label="Close modal"
+        class="absolute top-5 right-5 w-9 h-9 rounded-full bg-gray-100 hover:bg-[#FDF6F2] text-[#1A1A1A] hover:text-[#E86C2A] flex items-center justify-center transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <h3 class="font-heading text-2xl font-bold text-[#1A1A1A] accent-stroke mb-6">All Projects Archive</h3>
+
+      <div class="space-y-4">
+        <div class="p-4 rounded-2xl bg-[#F8EFEA]/60 border border-[#F3DFD3] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h4 class="font-heading font-bold text-[#1A1A1A]">BigBrains E-Learning</h4>
+            <p class="text-[13px] text-[#5A5A5A]">Interactive courses, real-time analytics &amp; Stripe billing.</p>
+          </div>
+          <span class="text-[12px] font-semibold text-[#E86C2A] shrink-0">Next.js • TS</span>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-[#F7F7F7] border border-gray-200/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h4 class="font-heading font-bold text-[#1A1A1A]">BoardInsight Lahore</h4>
+            <p class="text-[13px] text-[#5A5A5A]">10-year BISE Lahore exam data explorer &amp; percentile visualizations.</p>
+          </div>
+          <span class="text-[12px] font-semibold text-[#E86C2A] shrink-0">Next.js • Recharts</span>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-[#F8EFEA]/60 border border-[#F3DFD3] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h4 class="font-heading font-bold text-[#1A1A1A]">PGS Learning App</h4>
+            <p class="text-[13px] text-[#5A5A5A]">DRM-protected video streaming &amp; role-based student portal.</p>
+          </div>
+          <span class="text-[12px] font-semibold text-[#E86C2A] shrink-0">Next.js • MongoDB</span>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-[#F7F7F7] border border-gray-200/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h4 class="font-heading font-bold text-[#1A1A1A]">CodeWingz Client CRM</h4>
+            <p class="text-[13px] text-[#5A5A5A]">Multi-tenant agency dashboard for sprint tracking and invoicing.</p>
+          </div>
+          <span class="text-[12px] font-semibold text-[#E86C2A] shrink-0">React • Node.js</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Let's Talk / Contact Modal -->
+  <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-gray-100 relative">
+      <button
+        onclick="closeModal('contact-modal')"
+        aria-label="Close contact modal"
+        class="absolute top-5 right-5 w-9 h-9 rounded-full bg-gray-100 hover:bg-[#FDF6F2] text-[#1A1A1A] hover:text-[#E86C2A] flex items-center justify-center transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <h3 class="font-heading text-2xl font-bold text-[#1A1A1A]">
+        Let's <span class="text-[#E86C2A]">Talk.</span>
+      </h3>
+      <p class="text-[13.5px] text-[#5A5A5A] mt-1 mb-5">
+        Have a project in mind or want to collaborate? Drop a message below.
+      </p>
+
+      <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-[12.5px] font-semibold text-[#1A1A1A] mb-1.5">Your Name</label>
+          <input
+            type="text"
+            required
+            placeholder="e.g. Sarah Ahmed"
+            class="w-full px-4 py-2.5 rounded-xl bg-[#F7F7F7] border border-gray-200 focus:border-[#E86C2A] focus:bg-white focus:outline-none text-[14px] transition-colors"
+          />
+        </div>
+        <div>
+          <label class="block text-[12.5px] font-semibold text-[#1A1A1A] mb-1.5">Email Address</label>
+          <input
+            type="email"
+            required
+            placeholder="sarah@company.com"
+            class="w-full px-4 py-2.5 rounded-xl bg-[#F7F7F7] border border-gray-200 focus:border-[#E86C2A] focus:bg-white focus:outline-none text-[14px] transition-colors"
+          />
+        </div>
+        <div>
+          <label class="block text-[12.5px] font-semibold text-[#1A1A1A] mb-1.5">Project Details</label>
+          <textarea
+            rows="3"
+            required
+            placeholder="Tell me about your timeline, goals, or product idea..."
+            class="w-full px-4 py-2.5 rounded-xl bg-[#F7F7F7] border border-gray-200 focus:border-[#E86C2A] focus:bg-white focus:outline-none text-[14px] transition-colors resize-none"
+          ></textarea>
+        </div>
+        <button
+          type="submit"
+          class="w-full bg-[#E86C2A] hover:bg-[#D65A1A] text-white font-semibold text-[14px] py-3 rounded-xl transition-colors shadow-sm cursor-pointer"
+        >
+          Send Message
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div
+    id="toast"
+    class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 bg-[#1A1A1A] text-white text-[13.5px] font-medium px-5 py-3.5 rounded-2xl shadow-xl border border-white/10"
+  >
+    <span class="w-2.5 h-2.5 rounded-full bg-[#E86C2A]"></span>
+    <span id="toast-message">Action completed!</span>
+  </div>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+  <script>
+    // Project Details Database for Interactive Modal
+    const PROJECTS = {
+      bigbrains: {
+        badge: 'EdTech Platform',
+        title: 'BigBrains',
+        desc: 'A comprehensive e-learning platform built for interactive video courses, student progress analytics, quiz assessments, and seamless subscription payments.',
+        highlights: [
+          'Interactive module player with real-time progress tracking',
+          'Instructor analytics dashboard for cohort engagement',
+          'Integrated Stripe checkout and automated invoicing',
+        ],
+        tags: ['Next.js', 'TypeScript', 'Tailwind CSS'],
+      },
+      boardinsight: {
+        badge: 'Data Visualization',
+        title: 'BoardInsight Lahore',
+        desc: 'An interactive analytics and visualization dashboard analyzing 10 years of BISE Lahore board examination results (2016–2025) across subjects and cohorts.',
+        highlights: [
+          'Historical trend charts comparing pass rates from 2016 to 2025',
+          'Fast search & filtering across institutions and subject groups',
+          'Responsive Recharts visualizations backed by Node.js APIs',
+        ],
+        tags: ['Next.js', 'Recharts', 'Node.js'],
+      },
+      pgsapp: {
+        badge: 'Secure Learning App',
+        title: 'PGS Learning App',
+        desc: 'A secure cross-platform learning application featuring DRM video protection, watermarked playback, and granular role-based access control.',
+        highlights: [
+          'Encrypted DRM media delivery preventing unauthorized downloads',
+          'Role-based dashboards for students, mentors, and admins',
+          'Automated enrollment & payment verification via Stripe',
+        ],
+        tags: ['Next.js', 'MongoDB', 'Stripe'],
+      },
+    };
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', !isHidden);
+      iconClose.classList.toggle('hidden', isHidden);
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // Navbar Shadow & Active Link Highlight on Scroll
+    const navbar = document.getElementById('navbar');
+    const sections = document.querySelectorAll('section[id], footer[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 12) {
+        navbar.classList.add('border-gray-100', 'shadow-2xs');
+      } else {
+        navbar.classList.remove('border-gray-100', 'shadow-2xs');
+      }
+
+      let currentSection = 'home';
+      sections.forEach((sec) => {
+        const top = sec.offsetTop - 130;
+        if (window.scrollY >= top) {
+          currentSection = sec.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach((link) => {
+        const target = link.getAttribute('data-nav');
+        const indicator = link.querySelector('.nav-indicator');
+        if (target === currentSection || (currentSection === 'process' && target === 'experience')) {
+          link.classList.add('text-[#E86C2A]', 'font-semibold');
+          link.classList.remove('text-[#1A1A1A]');
+          if (indicator) indicator.classList.remove('hidden');
+        } else {
+          link.classList.remove('text-[#E86C2A]', 'font-semibold');
+          link.classList.add('text-[#1A1A1A]');
+          if (indicator) indicator.classList.add('hidden');
+        }
+      });
+    });
+
+    // Toggle Extra Skills Panel
+    function toggleExtraSkills() {
+      const panel = document.getElementById('extra-skills-panel');
+      const label = document.getElementById('more-skills-label');
+      const isHidden = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden');
+      label.textContent = isHidden ? 'Less' : 'More';
+    }
+
+    // Modal Helpers
+    function openProjectModal(key) {
+      const data = PROJECTS[key];
+      if (!data) return;
+
+      document.getElementById('project-modal-badge').textContent = data.badge;
+      document.getElementById('project-modal-title').textContent = data.title;
+      document.getElementById('project-modal-desc').textContent = data.desc;
+
+      const highlightsList = document.getElementById('project-modal-highlights');
+      highlightsList.innerHTML = data.highlights
+        .map(
+          (item) =>
+            `<li class="flex items-start gap-2"><span class="text-[#E86C2A] font-bold">•</span><span>${item}</span></li>`
+        )
+        .join('');
+
+      const tagsWrap = document.getElementById('project-modal-tags');
+      tagsWrap.innerHTML = data.tags
+        .map(
+          (t) =>
+            `<span class="px-3 py-1 rounded-lg bg-[#FDF6F2] text-[#E86C2A] text-[12px] font-semibold">${t}</span>`
+        )
+        .join('');
+
+      showModal('project-modal');
+    }
+
+    function openAllProjectsModal() {
+      showModal('all-projects-modal');
+    }
+
+    function openContactModal() {
+      showModal('contact-modal');
+    }
+
+    function showModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Close modals when clicking backdrop
+    ['project-modal', 'all-projects-modal', 'contact-modal'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) closeModal(id);
+      });
+    });
+
+    // Contact Form Submission
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      closeModal('contact-modal');
+      e.target.reset();
+      showToast('Thanks! Your message has been sent to Ali Hamza.');
+    }
+
+    // Download CV Action (Generates clean summary CV file)
+    function downloadCV() {
+      const cvContent = `ALI HAMZA
+Software Engineer & Full-Stack Developer
+Location: Lahore, Pakistan
+Email: alihamza.dev@gmail.com | Phone: +92 312 3456789
+
+SUMMARY
+Passionate Software Engineer & Full-Stack Developer specializing in clean, efficient, and scalable web applications using React.js, Next.js, TypeScript, Node.js, and MongoDB.
+
+EXPERIENCE
+- Web Developer | CodeWingz (2024 - Present)
+  Building scalable web applications and admin dashboards for clients.
+- Full Stack Intern | Various Projects (2023 - 2024)
+  Worked on real-world projects and APIs using MERN stack.
+- Freelance Developer | Self Employed (2022 - 2023)
+  Delivered websites and solutions for startups and businesses.
+
+SELECTED PROJECTS
+- BigBrains: E-learning platform with interactive courses, analytics, and payments (Next.js, TypeScript, Tailwind CSS).
+- BoardInsight Lahore: Data visualization dashboard for BISE Lahore results 2016-2025 (Next.js, Recharts, Node.js).
+- PGS Learning App: Secure learning app with DRM protection and role-based access (Next.js, MongoDB, Stripe).
+
+TECHNICAL SKILLS
+JavaScript, TypeScript, React.js, Next.js, Node.js, MongoDB, Tailwind CSS, Git & GitHub
+`;
+      const blob = new Blob([cvContent], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Ali_Hamza_CV.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloading Ali_Hamza_CV.txt...');
+    }
+
+    // Toast Notification
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3400);
+    }
+  </script>
+</body>
+</html>
